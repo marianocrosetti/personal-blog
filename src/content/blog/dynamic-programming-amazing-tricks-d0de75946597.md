@@ -1,0 +1,264 @@
+---
+title: "Dynamic Programming amazing tricks! — Part III.c— All you need about DP optimizations — Knapsack DP on trees!"
+description: "This is the second article of Part III. In this part, I will present some popular DP optimizations. I will explain them with a problem example as they are…"
+pubDate: "2024-10-22T23:59:17.000Z"
+tags: ["dynamic-programming", "divide-and-conquer", "competitive-programming", "technical-interview", "algorithms"]
+---
+This is the second article of Part III. In this part, I will present some popular DP optimizations. I will explain them with a problem example as they are hard-to-understand topics. And give an intuition to recognize scenarios where they might be applicable.
+
+Part III will consist of three sub-articles: [(a) Knuth optimization](https://blog.marianocrosetti.com/dynamic-programming-amazing-tricks-13aaa7b9a130), **(b) D&C optimization (this one),** and (c) Knapsack on trees.
+
+### Motivation
+
+This series of guides will be helpful for you if you are:
+
+-   preparing coding interviews.
+-   training for competitive programming.
+-   just want to learn how to develop ideas to solve dynamic programming problems.
+
+I assume that you have **read the** [**last parts**](/blog/dynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b/)**.**
+
+In this article, I aim to explain popular **_“DP optimization tricks”_**: advanced artifices that reduce time complexity. I will focus on providing insights so you can recognize DP’s formulas that can be optimized with them.
+
+Also, in this chapter, I will explain **how to come up with the idea of the optimization trick**. This is very important when training our problem-solving skills: to think about how the chain of thought could have been the technique's inventor to come up with it. After all, **if we aim to be great problem-solvers,** we must be able to come up with our original techniques and ideas.
+
+As I said in past articles, you will only truly understand it once you practice the ideas. So, I put the **homework** section with exercises in it again.
+
+Finally, remember this article's content is more advanced than [the previous ones](https://medium.com/r?url=https%3A%2F%2Fmcrosetti.medium.com%2Fdynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b), so don’t be demotivated if you don’t understand the concepts in the first read.
+
+## D&C optimization trick
+
+### Introduction
+
+Motivational problem: _N people in a queue are waiting to get into K ships. Each ship has an arbitrarily large capacity. (N ≤ 4000, K ≤ 800). We have a symmetric square matrix of size N x N. In each entry uₓᵧ, we have how much discomfort person x feels being in the same boat with person y. We have to assign the people to ships, respecting the order of the queue: we can start filling a ship with the people from the queue in order and decide when we should stop using that ship and start using an empty one._  
+_Let's call the discomfort of a ship the sum of the discomfort of a pair of people inside that boat. We want to minimize the total discomfort, which is defined as the sum of each boat's discomfort._  
+For example, if N = 3, K = 2 and we have the following discomfort matrix:
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/01.png" alt="" />
+  <figcaption>The pair of people (1st,2nd) feels 2 of disconfort being toghether and the pair of people (2nd, 3rd) feel 3 of disconfort being togheter.</figcaption>
+</figure>
+
+The answer is 2: as we have only two ships, at least a pair of people must be together. As the pair of consecutive people with the most minor discomfort is (1st, 2nd), we will put them in a ship. And 3rd in another boat. Notice that we can't put (1st, 3rd) in a ship and 2nd in another boat because we have to respect the other of the queue (that would be convenient as the discomfort of this pair is 0).
+
+Other example: if we have N = 5 and K = 2 and the following discomfort matrix:
+
+![](/images/dynamic-programming-amazing-tricks-d0de75946597/02.png)
+
+The optimal solution is to put the first two people on a ship and the rest on another boat. Notice that by doing this, we get 0 of total discomfort.
+
+### First attempt
+
+We start filling the first ship. We can put 1, 2, 3 … people there. How do we know which is the optimal decision? We are in a DP tutorial so we will try all the alternatives! For each alternative, we can calculate the ship's discomfort by summing the discomfort of the people there and then call the function recursively: we will have a list of people and a certain amount of ships again.
+
+With the last idea, we can write a recursive function _f(k, i)_ that calculates the minimum total discomfort for specific suffix of people _\[i, N)_ by having _k_ boats:
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/03.png" alt="" />
+  <figcaption>Then, the answer can be obtained by calling f(K,0). Note: C[i,j] is the boat's discomfort by putting all the consecutive people from position i to j into a ship. We can calculate it in O(1) by precalculating O(N²) with <a href="https://www.youtube.com/watch?v=WibxoqMSMCw&amp;ab_channel=ProfoundAcademy">2D range sum&nbsp;queries.</a></figcaption>
+</figure>
+
+From [Part I](/blog/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/), we know that if we have a recursive function, we can pass it to a “Top-Down” DP implementation by memorizing the states and obtaining the complexity:
+
+![](/images/dynamic-programming-amazing-tricks-d0de75946597/04.jpeg)
+
+This gives us a resultant complexity of O(K N²).
+
+### A key observation
+
+How can we make it better? As we did with Knuth optimization, the trick consists of narrowing down the loop we are doing. Let's call _opt\[k\]\[i\]_ to the minimum _j_, which is optimum for _f(k, i)_. In other words, _j_ holds:
+
+![](/images/dynamic-programming-amazing-tricks-d0de75946597/05.png)
+
+For this particular problem, it verifies that:
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/06.png" alt="" />
+  <figcaption>opt[k][i] is monotonous at i: when we increase i, the optimal split never move&nbsp;left.</figcaption>
+</figure>
+
+These are the **criteria** that will allow us to apply D&C Trick:
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/07.png" alt="" />
+  <figcaption>“D&amp;C condition" or “D&amp;C criteria"</figcaption>
+</figure>
+
+It expresses that:
+
+-   _opt\[k\]\[i\]_ is monotonous at _i_ (for a fixed _k_)
+-   In other words, for a fixed _k_, the optimal position to split the group is not greater than the optimal position for any sub-suffix (a shorter suffix).
+
+### Optimizing our solution
+
+Notice that for different _k_, the _opt\[k\]\[i\]_ are not related. This could suggest we should compute independently for each k. As _dp\[k\]\[i\]_ is based on_  
+dp\[k-1\]\[j\]_, it’s natural to think we should calculate by increasing the k order.
+
+How we will limit the _min i < j ≤ N_ loop inside the formula of _dp\[k\]\[i\]_ ? Notice that the "D&C criteria" are different from the "Knuth criteria" seen in the last chapter: here, the _opt\[k\]\[i\]_ is only limited by an upper bound of a smaller substate.
+
+A thinking strategy for recursive solutions is to analyze as if we were in the middle of solving a problem, having all the smaller states already calculated and trying to calculate a particular state. It's good to be as concrete as possible (even maybe with a concrete example!):
+
+-   So we will suppose we have _N = 200_ people and _K = 5_ boats.
+-   Our final goal is to compute _dp\[5\]\[0\]_.
+-   Let's suppose we already calculate _dp\[k\]\[i\]_ for _k ≤ 3_, and we want to calculate _dp\[4\]\[i_\] for every _i_. This is necesary for our final goal.
+-   Notice that we can choose any _i_: we don't have to do it in increasing or decreasing order as the formula only depends on _dp\[3\]\[j\]_ that's already calculated.
+-   Suppose we choose the middle as the first _i_ (_i = 100_), as we don't know if it's better to start calculating for _i = 0_ or _i = 200_.
+-   We can calculate _dp\[4\]\[100\]_ with the given formula (iterating  
+    _100 < j ≤ 200_ ). This is O(N). We don't want to do O(N) for every _i_, because that will result in O(K N²).  
+    But notice that when we calculate _dp\[4\]\[100\]_, we can calculate  
+    _opt\[4\]\[100\]_ trivially: it's the j that reach the minimum in the for loop we've done. This value will be useful for calculating the others _dp\[4\]\[i\]_ because it give us some constraint for the remaining _dp\[4\]\[i\]_ :
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/08.png" alt="" />
+  <figcaption>opt[4][100] set respectively an upper bound and lower bound for opt[4][i₁] and opt[4][i₂] for 0 ≤ i₁ ≤ 100 ≤ i₂ ≤&nbsp;n.</figcaption>
+</figure>
+
+-   Now we will have to calculate _dp\[4\]\[i₁\]_ for _i₁_ ∈ \[0,99\] and _i₂_ ∈ \[101,199\]. We can do it recursively (this has the smell of D&C!). Notice that the values across which we have to iterate j for calculating _dp\[4\]\[i\]_ are split by _opt\[4\]\[100\]_. This definitely has the smell of D&C!
+
+The D&C trick
+
+We will create a function _compute(k, L, R, optL, optR)_ that will:
+
+-   Calculate _dp\[k\]\[i\]_ for every _i_ ∈ \[L, R\]
+-   It will assume that _dp\[k - 1\]\[i\]_ is already calculated.
+-   It will assume that _opt\[k\]\[L..R\]_ is between _\[optL..optR\]_.
+
+Then we will do:
+
+```cpp
+for(int k = 1 ; k<K ; k++) { 
+    compute(k, 0, N, 0, N)
+}
+```
+
+_compute(k, L, R, optL, optR)_ is relatively straightforward: we will generalize what we did when calculating _dp\[4\]\[i\]_ in the analyzed example:
+
+1.  If _L = R_, we calculate the formula by hand  
+    (by iterating through _optL ≤ j ≤ optR_).
+2.  If not, we will set _M = (L+R) / 2_ and calculate _dp\[k\]\[M\]_ (and _opt\[k\]\[M\]_) by iterating through _optL ≤ j ≤ optR._
+3.  We will then recursively call:  
+    a. _compute(k, L, M-1, optL, opt\[k\]\[M\])_  
+    b. _compute(k, M, R, opt\[k\]\[M\], optR)_
+
+The code:
+
+```cpp
+// It's a conceptual code, I did not test it in a problem. Use it by your own risk
+
+void compute(int L, int R, int optL, int optR){
+    if (L > R || optL > optR) 
+      return;
+    
+    int mid = (L + R) >> 1;
+    int current_opt_pos = L;
+    dp[k][mid] = cost[mid][mid] + dp[k-1][mid+1];
+      
+    for(int j = max(mid,optL) ; j < optR ; j++){
+        int current_cost = precomputed_cost[mid][j] + dp[k-1][j+1];
+        if (current_cost < dp[k][mid]) {
+          dp[k][mid] = current_cost
+          current_opt_pos = j;
+        }
+    }
+     = 
+      
+    dp(L, mid-1, optL, current_opt_pos);
+    dp(mid, R, current_opt_pos, optR);
+}
+```
+
+This is O(K N log N) … what? Why?  
+Because _compute(k, 0, N, 0, N)_ is O(N log N):
+
+1.  The recursion tree's height is _log(N)_ because at each time, we split _\[L,R\]_ by half and we stop recursing when _L = R_.
+2.  Let's analyze the work done by all the calls from the same height (we will call this set of calls a level):  
+    Notice that seeing all the level's call:  
+    a. The intervals _\[optL, optR\]_ do not overlap (because we are splitting each time we do recursive calls into non-overlapping intervals).  
+    b. The work done for each call is O(_optR-optL_): in both cases, when _L = R_ or when we do recursive calls, we iterate from _optL_ to _optR._  
+    c. So the total work doesn't exceed O(N): each _0 ≤ j ≤ N_ is iterated only by one call from the level.  
+    d. We have a total O(N) work for each level height.
+
+Combining (1) and (2), we demonstrated that the entire recursion tree of compute(k, 0, N, 0, N) is O(N log N) for every k.
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/09.gif" alt="" />
+  <figcaption>Graphically, the compute recursion subtree looks very similar to the merge-sort algorithm. If we set cn = [0,N] in each call, [L, R] is divided by a factor of 2. The recursion tree's height is lg n. The difference with the merge-sort is that the amount of work per function is not [L, R]; it's [optL, optR]. But anyway, as at a certain height, the [optL, optR] intervals partitioned the whole interval [0, N], then the amount of work performed by the calls at a certain height sums up cn. So, same as merge-sort, we have cn.lg n in&nbsp;total.</figcaption>
+</figure>
+
+### General case
+
+Notice that the D&C is applied K times (for each K). The general case of the D&C doesn't depend on K. If we have a function:
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/10.png" alt="" />
+  <figcaption>Notice that cost(i,j) may depend on a recursive call&nbsp;f(j).</figcaption>
+</figure>
+
+That satisfies _opt\[i\]_ is monotonous:
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/11.png" alt="" />
+  <figcaption>"D&amp;C criteria" for the general&nbsp;case.</figcaption>
+</figure>
+
+Then we can apply D&C: computing all _f(i)_ for every _i_ ∈ \[0,N\] in a recursive way:  
+We will have to _compute(L, R, optL, optR)_ that will calculate _f(i)_ for _i_ ∈ \[L, R\]. The implementation is equal to the explained implementation in the last subsection. Each call will compute _f(M)_ and _opt\[M\]_ for _M = (L+R) / 2_ by looping _optL ≤ j ≤ optR_ and then do the recursive calls:
+
+-   _compute(L, M, optL, opt\[M\])_
+-   _compute(M, R, opt\[M\], optR)_
+
+### Recognizing when "D&C trick" problems
+
+In the last chapter, we saw D&C's general case. But what does it mean?  
+In particular, it applies to all the problems where we must partition an interval \[0, N\] into _K_ subranges. These problems are trivially recursive: if we choose \[0, i\] as the first partition, we must solve the same problem in the suffix \[i+1, N\] but make K subranges.  
+Notice that there could be subtle variations like having prefixes instead of suffixes or if we must divide \[0, N\] in at most K subranges (instead of at least), etc. That's why it's always good to know the idea behind the trick: to adapt when necessary.
+
+### Relationship with Knuth optimization trick
+
+By renaming the variables in the "D&C trick criteria," we get the following:
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/12.png" alt="" />
+  <figcaption>"D&amp;C criteria" that we saw previously if we rename k, i by i, j respectively.</figcaption>
+</figure>
+
+Let's remember "Knuth trick criteria":
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/13.jpeg" alt="" />
+  <figcaption>“Knuth trick criteria” from the <a href="https://blog.marianocrosetti.com/dynamic-programming-amazing-tricks-13aaa7b9a130">previous blog&nbsp;entry.</a></figcaption>
+</figure>
+
+Notice that if we have a formula that satisfies "Knuth trick criteria," it will satisfy "D&C trick criteria" (**Knuth applies → D&C applies**!). D&C is a more powerful tool (it applies to more cases), but Knuth optimization reduces the complexity by a factor of _N_, while D&C reduces it by a factor of _N / log (N)_.
+
+So it's not entirely true that the intuition that "D&C criteria" only applies to suffix-dp-problems; it also applies, for instance, to range problems. Especially all the ones where you can use the "Knuth trick." Be aware of that!
+
+### Homework
+
+**Problems for practicing:**
+
+-   [ICPC Regional Latam 2012 - Arranging Heaps](https://matcomgrader.com/problem/9331/arranging-heaps/) (the official solution is applying convex hull trick optimization, but with D&C, it is easier).
+-   [ICPC Regional Latam 2016 — Internet Troulbe.](https://matcomgrader.com/problem/9287/internet-trouble/)
+
+And also you can read these **other tutorials:**
+
+-   [Tutorial de Ciels and Gondolas](https://codeforces.com/blog/entry/8192): the technique is very well explained, and there is an intuitive explanation of when to apply it.
+-   [DP optimization Codeforces](https://codeforces.com/blog/entry/8219): This blog entry lists the conditions the cost function must satisfy to apply the optimization trick. Read the comments; there is essential insight there.
+-   DP optimization by CP Algorithm: a great website with great tutorials. Here, you can find more implementations**; at the end of the tutorials, you will find problems.**
+
+## About Me
+
+If you liked this post / my style, [follow me](https://twitter.com/marianocrosetti).
+
+<figure>
+  <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/14.jpeg" alt="" />
+  <figcaption>Goodbye long hair, I'm a tech bro&nbsp;again.</figcaption>
+</figure>
+
+I will try to keep on posting regularly about SE, Web, and ML, always with these objectives in mind:
+
+-   **keep it short**
+-   **being meaningful**
+-   **explain with examples**
+
+
