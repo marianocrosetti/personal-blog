@@ -20,9 +20,12 @@ Construido con [Astro](https://astro.build) (template oficial de blog). Los 10 p
 - `npm run build` — build a `dist/`
 - `npm run preview` — servir el build
 
-## Deploy (pendiente)
+## Deploy
 
-Plan: GitHub Pages + GitHub Action de Astro, con CNAME `blog.marianocrosetti.com` cuando se apague Medium.
+Cada push a `main` deploya a GitHub Pages vía `.github/workflows/deploy.yml` (withastro/action, Node 22).
+
+- Repo: https://github.com/marianocrosetti/personal-blog
+- Dominio custom configurado en Pages: `blog.marianocrosetti.com` (falta apuntar el CNAME del DNS a `marianocrosetti.github.io` y luego activar "Enforce HTTPS").
 
 ## Herramientas de migración
 
