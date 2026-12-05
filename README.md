@@ -25,7 +25,7 @@ Construido con [Astro](https://astro.build) (template oficial de blog). Los 10 p
 Cada push a `main` deploya a GitHub Pages vía `.github/workflows/deploy.yml` (withastro/action, Node 22).
 
 - Repo: https://github.com/marianocrosetti/personal-blog
-- Dominio custom configurado en Pages: `blog.marianocrosetti.com` (falta apuntar el CNAME del DNS a `marianocrosetti.github.io` y luego activar "Enforce HTTPS").
+- Dominio custom en Pages: `new.blog.marianocrosetti.com` (CNAME en Hostinger → `marianocrosetti.github.io`). `blog.marianocrosetti.com` sigue apuntando a Medium hasta que se haga el switch: ahí cambiar `site` en `astro.config.mjs`, el dominio en Settings → Pages, y el DNS de `blog`.
 
 ## Herramientas de migración
 
