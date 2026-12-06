@@ -31,7 +31,7 @@ Typically, each step consists of a linear transformation (for transforming ℝ�
   <figcaption>g(x) popularly is the function max(x,0) named&nbsp;ReLU</figcaption>
 </figure>
 
-The entries of _W_ₜ and _b_ₜ are _parameters_: they start in a random value, and we change them to improve the prediction by an optimization algorithm. Generally, we call θ to the set of all the parameters θ = { _W_ₜ _b_ₜ | _t_ }
+The entries of *W*ₜ and *b*ₜ are _parameters_: they start in a random value, and we change them to improve the prediction by an optimization algorithm. Generally, we call θ to the set of all the parameters θ = { *W*ₜ *b*ₜ | _t_ }
 
 ### 1\. 101 Machine Learning Concepts
 
@@ -291,7 +291,7 @@ So then, for calculating the ∂output₁ / ∂w₁₁, we are applying the mult
 Material referenced in the post:
 
 -   [_"Dive into Deep Learning"_](https://d2l.ai/index.html) is the Deep Learning book I like most.
--   [_“Understanding Deep Learning”_](https://udlbook.github.io/udlbook/)_._You only need the last book and this one. You don't need any other. It's a dose of code, reference, fundamentals and great exercises.
+-   [_“Understanding Deep Learning”_](https://udlbook.github.io/udlbook/). You only need the last book and this one. You don't need any other. It's a dose of code, reference, fundamentals and great exercises.
 -   [_"The spelled-out intro to neural networks and backpropagation"_](https://www.youtube.com/watch?v=VMj-3S1tku0&ab_channel=AndrejKarpathy) by Andrej Karpathy. A step-by-step into a very short implementation of the backpropagation algorithm from scratch (for educational purposes).
 -   [_"Information Theory, Inference, and Learning Algorithms"_](https://www.inference.org.uk/itprnn/book.pdf) is unnecessary in understanding Deep Learning. Still, it's my favorite Information Theory book, and it allows me to understand the reason behind the loss functions chosen. Also, I recommend [this course](https://www.youtube.com/watch?v=BCiZc0n6COY&ab_channel=JakobFoerster) if you prefer video classes.
 
