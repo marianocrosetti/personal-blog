@@ -142,7 +142,7 @@ const posts = (await getCollection('blog')).sort(
 	.thumb {
 		width: 160px;
 		height: 107px;
-		object-fit: cover;
+		object-fit: contain; /* whole image, not cropped */
 		flex-shrink: 0;
 	}
 	.card-link:hover h2 {
