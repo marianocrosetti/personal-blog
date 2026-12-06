@@ -6,8 +6,9 @@ export function readingTime(post: CollectionEntry<'blog'>): number {
 	return Math.max(1, Math.round(words / 265));
 }
 
-/** First image of the post body (Markdown or <img>), used as the list thumbnail. */
-export function firstImage(post: CollectionEntry<'blog'>): string | undefined {
+/** List thumbnail: the `thumbnail` frontmatter field, or else the first image of the post body. */
+export function thumbnail(post: CollectionEntry<'blog'>): string | undefined {
+	if (post.data.thumbnail) return post.data.thumbnail;
 	const body = post.body ?? '';
 	const match = body.match(/<img[^>]+src="([^"]+)"/) ?? body.match(/!\[[^\]]*\]\(([^)\s]+)/);
 	return match?.[1];

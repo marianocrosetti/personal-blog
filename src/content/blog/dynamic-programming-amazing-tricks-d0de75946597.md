@@ -2,6 +2,7 @@
 title: "Dynamic Programming amazing tricks! — Part III.c— All you need about DP optimizations — Knapsack DP on trees!"
 description: "This is the second article of Part III. In this part, I will present some popular DP optimizations. I will explain them with a problem example as they are…"
 pubDate: "2024-10-22T23:59:17.000Z"
+thumbnail: "/images/dynamic-programming-amazing-tricks-d0de75946597/09.gif"
 tags: ["dynamic-programming", "divide-and-conquer", "competitive-programming", "technical-interview", "algorithms"]
 ---
 This is the second article of Part III. In this part, I will present some popular DP optimizations. I will explain them with a problem example as they are hard-to-understand topics. And give an intuition to recognize scenarios where they might be applicable.

@@ -10,6 +10,14 @@ Construido con [Astro](https://astro.build) (template oficial de blog). Los 10 p
 - El código embebido como gists (`gist.github.com/mariano22/...`), inlineado como bloques de código.
 - Tags y fechas de publicación/actualización originales.
 
+## Miniatura en el listado
+
+Por defecto, la home muestra como miniatura la primera imagen del post. Para elegir otra, agregá `thumbnail` al frontmatter con la ruta de la imagen:
+
+```yaml
+thumbnail: "/images/<slug>/04.png"
+```
+
 ## Soporte LaTeX
 
 `remark-math` + `rehype-katex` están configurados: escribí `$inline$` o `$$bloque$$` en cualquier `.md` y se renderiza con KaTeX en build time.
