@@ -20,7 +20,9 @@ const { title, description, pubDate, minutes, headings = [] } = Astro.props;
 
 	<body>
 		<main class="container">
-			<!-- Author block: also the way back to the home (there is no top bar). -->
+			<a href="/" class="back">← All posts</a>
+
+			<!-- Author block: also links to the home. -->
 			<a href="/" class="author">
 				<img class="avatar" src={AUTHOR.avatar} alt="" width="48" height="48" />
 				<div>
@@ -37,6 +39,8 @@ const { title, description, pubDate, minutes, headings = [] } = Astro.props;
 					<slot />
 				</div>
 			</article>
+
+			<a href="/" class="back back-bottom">← All posts</a>
 		</main>
 		<Footer />
 	</body>
@@ -45,6 +49,23 @@ const { title, description, pubDate, minutes, headings = [] } = Astro.props;
 <style>
 	main {
 		padding-top: 48px;
+	}
+
+	.back {
+		display: inline-block;
+		font-size: 14px;
+		color: var(--text-muted);
+		text-decoration: none;
+		margin-bottom: 28px;
+	}
+	.back:hover {
+		color: var(--text);
+	}
+	.back-bottom {
+		margin: 48px 0 0;
+		padding-top: 24px;
+		border-top: 1px solid var(--border);
+		display: block;
 	}
 
 	.author {
