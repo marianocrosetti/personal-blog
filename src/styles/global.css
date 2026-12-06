@@ -14,7 +14,7 @@
 	--pill-bg: #f2f2f2;
 	--link: inherit;
 
-	--column: 680px;
+	--column: 800px; /* like karpathy.github.io */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,8 +71,8 @@ img {
 
 .prose {
 	font-family: var(--font-serif);
-	font-size: 20px;
-	line-height: 32px;
+	font-size: 16px; /* like karpathy.github.io */
+	line-height: 26px;
 	letter-spacing: -0.003em;
 }
 
@@ -95,15 +95,15 @@ img {
 
 .prose h1,
 .prose h2 {
-	font-size: 26px;
+	font-size: 22px;
 }
 .prose h3 {
-	font-size: 22px;
+	font-size: 19px;
 }
 .prose h4,
 .prose h5,
 .prose h6 {
-	font-size: 20px;
+	font-size: 17px;
 }
 
 .prose a {
@@ -204,12 +204,6 @@ img {
 	overflow-y: hidden;
 }
 
-@media (max-width: 728px) {
-	.prose {
-		font-size: 18px;
-		line-height: 28px;
-	}
-}
 
 /* ---------- Shared bits ---------- */
 

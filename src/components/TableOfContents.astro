@@ -1,0 +1,83 @@
+---
+// Collapsible table of contents at the top of a post (like Lilian Weng's blog).
+// Astro gives us the post headings (depth, slug, text); we nest them by depth.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+type Node = MarkdownHeading & { children: Node[] };
+
+// Section headings only (h2-h4).
+const items = Astro.props.headings.filter((h) => h.depth >= 2 && h.depth <= 4);
+
+const roots: Node[] = [];
+const stack: Node[] = [];
+for (const h of items) {
+	const node: Node = { ...h, children: [] };
+	while (stack.length && stack[stack.length - 1].depth >= h.depth) stack.pop();
+	(stack.length ? stack[stack.length - 1].children : roots).push(node);
+	stack.push(node);
+}
+
+const escape = (s: string) =>
+	s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const toHtml = (nodes: Node[]): string =>
+	`<ul>${nodes
+		.map(
+			(n) =>
+				`<li><a href="#${escape(n.slug)}">${escape(n.text)}</a>${
+					n.children.length ? toHtml(n.children) : ''
+				}</li>`,
+		)
+		.join('')}</ul>`;
+---
+
+{
+	items.length >= 2 && (
+		<details class="toc">
+			<summary>Table of Contents</summary>
+			<nav set:html={toHtml(roots)} />
+		</details>
+	)
+}
+
+<style>
+	.toc {
+		margin: 0 0 40px;
+		padding: 12px 20px;
+		background: var(--code-bg);
+		border-radius: 8px;
+		font-family: var(--font-sans);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+	.toc[open] summary {
+		margin-bottom: 8px;
+	}
+	.toc :global(ul) {
+		list-style: none;
+		margin: 0;
+		padding-left: 18px;
+	}
+	.toc > nav > :global(ul) {
+		padding-left: 0;
+	}
+	.toc :global(li) {
+		margin: 4px 0;
+	}
+	.toc :global(a) {
+		text-decoration: none;
+		color: var(--text-muted);
+	}
+	.toc :global(a:hover) {
+		color: var(--text);
+		text-decoration: underline;
+	}
+</style>
