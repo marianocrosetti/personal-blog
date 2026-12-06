@@ -12,8 +12,9 @@ export const AUTHOR = {
 	// One entry per line.
 	bio: [
 		'Research Engineer @ Aleph (YC S21)',
-		'Only posts that add VALUE · ICPC LATAM Champion (defeated Berkeley, Stanford & ETH)',
 		'Ex-Google',
+		'ICPC LATAM Champion (defeated Berkeley, Stanford & ETH)',
+		'Only posts that add VALUE',
 	],
 	links: [
 		{ label: 'Website', href: 'https://www.marianocrosetti.com' },
