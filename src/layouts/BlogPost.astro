@@ -4,12 +4,12 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { AUTHOR } from '../consts';
-import { formatDate, tagLabel } from '../lib/posts';
+import { formatDate } from '../lib/posts';
 import 'katex/dist/katex.min.css';
 
 type Props = CollectionEntry<'blog'>['data'] & { minutes: number };
 
-const { title, description, pubDate, tags = [], minutes } = Astro.props;
+const { title, description, pubDate, minutes } = Astro.props;
 ---
 
 <html lang="en">
@@ -30,15 +30,6 @@ const { title, description, pubDate, tags = [], minutes } = Astro.props;
 
 			<main class="container">
 				<article>
-					{
-						tags.length > 0 && (
-							<ul class="tags">
-								{tags.map((t) => (
-									<li>{tagLabel(t)}</li>
-								))}
-							</ul>
-						)
-					}
 					<h1>{title}</h1>
 					<div class="byline">
 						<img class="avatar" src={AUTHOR.avatar} alt="" width="44" height="44" />
@@ -65,20 +56,6 @@ const { title, description, pubDate, tags = [], minutes } = Astro.props;
 	}
 	main {
 		padding-top: 40px;
-	}
-	.tags {
-		list-style: none;
-		padding: 0;
-		margin: 0 0 20px;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-	}
-	.tags li {
-		font-size: 13px;
-		padding: 4px 12px;
-		border-radius: 100px;
-		background: var(--pill-bg);
 	}
 	h1 {
 		font-size: 42px;

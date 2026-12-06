@@ -16,10 +16,3 @@ export function firstImage(post: CollectionEntry<'blog'>): string | undefined {
 export function formatDate(date: Date): string {
 	return date.toLocaleDateString('en-us', { year: 'numeric', month: 'short', day: 'numeric' });
 }
-
-export function tagLabel(tag: string): string {
-	return tag
-		.split('-')
-		.map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-		.join(' ');
-}
