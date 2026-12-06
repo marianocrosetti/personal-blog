@@ -47,14 +47,14 @@ Far away from being a post full of text and explanation (you have many other pos
 
 <figure>
   <img src="/images/my-3-days-experience-using-github-copilot-surprisingly-smart-3c6e59fa0bc9/06.png" alt="Not as awesome as the before but helpful: I was refactoring and commenting on the “sendToBackend” function that uses XMLHttpRequest. Automatically Copilot suggests a way of doing it using jQuery." />
-  <figcaption>Not as awesome as the before but helpful: I was refactoring and commenting on the “sendToBackend” function that uses XMLHttpRequest. Automatically Copilot suggests a way of doing it using&nbsp;jQuery.</figcaption>
+  <figcaption>Not as awesome as the before but helpful: I was refactoring and commenting on the <code>sendToBackend</code> function that uses <code>XMLHttpRequest</code>. Automatically Copilot suggests a way of doing it using&nbsp;jQuery.</figcaption>
 </figure>
 
 ### Understanding the purpose and the context
 
 <figure>
   <img src="/images/my-3-days-experience-using-github-copilot-surprisingly-smart-3c6e59fa0bc9/07.png" alt="I was surprised by this example for two reasons: Copilot noticed my intention when I said “change_mode” (switching between providing a WiFi network or not) and also it detected and understood what triggered the function call (that the button was pressed)." />
-  <figcaption>I was surprised by this example for two reasons: Copilot noticed my intention when I said “change_mode” (switching between providing a WiFi network or not) and also it detected and understood what triggered the function call (that the button was pressed).</figcaption>
+  <figcaption>I was surprised by this example for two reasons: Copilot noticed my intention when I said <code>change_mode</code> (switching between providing a WiFi network or not) and also it detected and understood what triggered the function call (that the button was pressed).</figcaption>
 </figure>
 
 I personally think that it’s better to put the debug message where the function was call (because in that way you can call the function in another place and the comment will still make sense). But one of the big pitfalls of Copilot is (I say next) that it only proposes changes after where you have the cursor.

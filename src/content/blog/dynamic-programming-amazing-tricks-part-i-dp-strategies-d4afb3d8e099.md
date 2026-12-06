@@ -225,7 +225,7 @@ void bt(int i, int j, int k) {
 }
 ```
 
-The key idea behind that is that we want the k-th lexicographical solution to include K in the backtracking: if we are in a certain state of the backtracking we are deciding if moving “D” (down) or “R” (right). If we want the k-th lexicographically and the “D” transition is optimal (moving to _(i+1, j)_ is optimal) we can use the information of how many optimal paths are in that transition, _amountMin(i+1, j)_. If they are less than k it indicates we need to move downward and calculate the k-th on _(i+1, j)_. If not, we need to “pass” all these optimal solutions, take other transitions and calculate the _k-amountMin(i+1, j)_ — th solution (we subtract the number of solutions we are “passing”).
+The key idea behind that is that we want the k-th lexicographical solution to include K in the backtracking: if we are in a certain state of the backtracking we are deciding if moving “D” (down) or “R” (right). If we want the k-th lexicographically and the “D” transition is optimal (moving to _(i+1, j)_ is optimal) we can use the information of how many optimal paths are in that transition, _amountMin(i+1, j)_. If they are less than k it indicates we need to move downward and calculate the k-th on _(i+1, j)_. If not, we need to “pass” all these optimal solutions, take other transitions and calculate the `k-amountMin(i+1, j)` — th solution (we subtract the number of solutions we are “passing”).
 
 ### Trick Reconstructs the k-th solution for any DP problem
 
@@ -351,14 +351,14 @@ We can solve it by the following recursive function:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/09.png" alt="" />
-  <figcaption>r, b, i indicates lastRed, lastBlue and currentPosition respectively.</figcaption>
+  <figcaption>r, b, i indicates <code>lastRed</code>, <code>lastBlue</code> and <code>currentPosition</code> respectively.</figcaption>
 </figure>
 
-_f_ is calculating the cost of splitting the sequence of _\[currentPosition, N)_ (from _currentPosition_ to the end), considering that in the past _lastRed_ was the latest position painted by red (and _lastBlue_ was the latest position painted by blue).
+_f_ is calculating the cost of splitting the sequence of `[currentPosition, N)` (from `currentPosition` to the end), considering that in the past `lastRed` was the latest position painted by red (and `lastBlue` was the latest position painted by blue).
 
-It’s clear we have only two options for _currentPosition_: painting it with blue or red. These are the options represented in the min. If we paint it with red we will need to add the cost of the square of the difference with the value that was in _lastRed_. That’s why we need this information from the past (_lastRed_ and _lastBlue_): because when painting _currentPosition_ we need to match it with a value that painted in the past.
+It’s clear we have only two options for `currentPosition`: painting it with blue or red. These are the options represented in the min. If we paint it with red we will need to add the cost of the square of the difference with the value that was in `lastRed`. That’s why we need this information from the past (`lastRed` and `lastBlue`): because when painting `currentPosition` we need to match it with a value that painted in the past.
 
-(We didn’t write the corner cases where _currentPosition = n_ just because it’s trivially 0).
+(We didn’t write the corner cases where `currentPosition = n` just because it’s trivially 0).
 
 If we make a trivial implementation the complexity would be O(N³) (N³ states and O(1) complexity on the state calculation).
 

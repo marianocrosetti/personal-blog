@@ -101,13 +101,13 @@ traced_script_module_optimized._save_for_lite_interpreter("./model_saved.ptl")
 
 In the notebook we also dive in how to show the preprocessing pipeline and be sure we can mimic natively on the device (where we don’t have DataLoaders nor other FastAI things):
 
-Preprocessing = dls.after\_item → dls.before\_batch → dls.after\_batch
+Preprocessing = `dls.after_item` → `dls.before_batch` → `dls.after_batch`
 
 ### Integrating on Android App
 
 The main file in Android project is on _MainActivity.java_. The code is very commented and easy to understand.
 
--   _onCreate_ function inits everything. Also it’s the place where we load my\_model.pt (stored in the assets folder).
+-   _onCreate_ function inits everything. Also it’s the place where we load `my_model.pt` (stored in the assets folder).
 -   The button triggers the function _addFileOnClick_ (the assosciation is made on the _activity\_main.xml_ file). There we call the gallery and _onActivityResult_ is where we take the image choosed by the user, call _showPredictionCatOrDog_ and show it result.
 -   _showPredictionCatOrDog_ is the function where (the very simple) magick occurs: loads the image as tensor, normalizes it with imagenet stats, runs the model on it and calcs the predicted class (with the maximum probability).
 

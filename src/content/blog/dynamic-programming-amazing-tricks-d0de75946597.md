@@ -56,7 +56,7 @@ With the last idea, we can write a recursive function _f(k, i)_ that calculates 
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/03.png" alt="" />
-  <figcaption>Then, the answer can be obtained by calling f(K,0). Note: C[i,j] is the boat's discomfort by putting all the consecutive people from position i to j into a ship. We can calculate it in O(1) by precalculating O(N²) with <a href="https://www.youtube.com/watch?v=WibxoqMSMCw&amp;ab_channel=ProfoundAcademy">2D range sum&nbsp;queries.</a></figcaption>
+  <figcaption>Then, the answer can be obtained by calling <code>f(K,0)</code>. Note: <code>C[i,j]</code> is the boat's discomfort by putting all the consecutive people from position i to j into a ship. We can calculate it in O(1) by precalculating O(N²) with <a href="https://www.youtube.com/watch?v=WibxoqMSMCw&amp;ab_channel=ProfoundAcademy">2D range sum&nbsp;queries.</a></figcaption>
 </figure>
 
 From [Part I](/blog/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/), we know that if we have a recursive function, we can pass it to a “Top-Down” DP implementation by memorizing the states and obtaining the complexity:
@@ -67,7 +67,7 @@ This gives us a resultant complexity of O(K N²).
 
 ### A key observation
 
-How can we make it better? As we did with Knuth optimization, the trick consists of narrowing down the loop we are doing. Let's call _opt\[k\]\[i\]_ to the minimum _j_, which is optimum for _f(k, i)_. In other words, _j_ holds:
+How can we make it better? As we did with Knuth optimization, the trick consists of narrowing down the loop we are doing. Let's call `opt[k][i]` to the minimum _j_, which is optimum for _f(k, i)_. In other words, _j_ holds:
 
 ![](/images/dynamic-programming-amazing-tricks-d0de75946597/05.png)
 
@@ -75,7 +75,7 @@ For this particular problem, it verifies that:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/06.png" alt="" />
-  <figcaption>opt[k][i] is monotonous at i: when we increase i, the optimal split never move&nbsp;left.</figcaption>
+  <figcaption><code>opt[k][i]</code> is monotonous at i: when we increase i, the optimal split never move&nbsp;left.</figcaption>
 </figure>
 
 These are the **criteria** that will allow us to apply D&C Trick:
@@ -87,42 +87,41 @@ These are the **criteria** that will allow us to apply D&C Trick:
 
 It expresses that:
 
--   _opt\[k\]\[i\]_ is monotonous at _i_ (for a fixed _k_)
+-   `opt[k][i]` is monotonous at _i_ (for a fixed _k_)
 -   In other words, for a fixed _k_, the optimal position to split the group is not greater than the optimal position for any sub-suffix (a shorter suffix).
 
 ### Optimizing our solution
 
-Notice that for different _k_, the _opt\[k\]\[i\]_ are not related. This could suggest we should compute independently for each k. As _dp\[k\]\[i\]_ is based on_  
-dp\[k-1\]\[j\]_, it’s natural to think we should calculate by increasing the k order.
+Notice that for different _k_, the `opt[k][i]` are not related. This could suggest we should compute independently for each k. As `dp[k][i]` is based on `dp[k-1][j]`, it’s natural to think we should calculate by increasing the k order.
 
-How we will limit the _min i < j ≤ N_ loop inside the formula of _dp\[k\]\[i\]_ ? Notice that the "D&C criteria" are different from the "Knuth criteria" seen in the last chapter: here, the _opt\[k\]\[i\]_ is only limited by an upper bound of a smaller substate.
+How we will limit the _min i < j ≤ N_ loop inside the formula of `dp[k][i]` ? Notice that the "D&C criteria" are different from the "Knuth criteria" seen in the last chapter: here, the `opt[k][i]` is only limited by an upper bound of a smaller substate.
 
 A thinking strategy for recursive solutions is to analyze as if we were in the middle of solving a problem, having all the smaller states already calculated and trying to calculate a particular state. It's good to be as concrete as possible (even maybe with a concrete example!):
 
 -   So we will suppose we have _N = 200_ people and _K = 5_ boats.
--   Our final goal is to compute _dp\[5\]\[0\]_.
--   Let's suppose we already calculate _dp\[k\]\[i\]_ for _k ≤ 3_, and we want to calculate _dp\[4\]\[i_\] for every _i_. This is necesary for our final goal.
--   Notice that we can choose any _i_: we don't have to do it in increasing or decreasing order as the formula only depends on _dp\[3\]\[j\]_ that's already calculated.
+-   Our final goal is to compute `dp[5][0]`.
+-   Let's suppose we already calculate `dp[k][i]` for _k ≤ 3_, and we want to calculate `dp[4][i]` for every _i_. This is necesary for our final goal.
+-   Notice that we can choose any _i_: we don't have to do it in increasing or decreasing order as the formula only depends on `dp[3][j]` that's already calculated.
 -   Suppose we choose the middle as the first _i_ (_i = 100_), as we don't know if it's better to start calculating for _i = 0_ or _i = 200_.
--   We can calculate _dp\[4\]\[100\]_ with the given formula (iterating  
+-   We can calculate `dp[4][100]` with the given formula (iterating  
     _100 < j ≤ 200_ ). This is O(N). We don't want to do O(N) for every _i_, because that will result in O(K N²).  
-    But notice that when we calculate _dp\[4\]\[100\]_, we can calculate  
-    _opt\[4\]\[100\]_ trivially: it's the j that reach the minimum in the for loop we've done. This value will be useful for calculating the others _dp\[4\]\[i\]_ because it give us some constraint for the remaining _dp\[4\]\[i\]_ :
+    But notice that when we calculate `dp[4][100]`, we can calculate  
+    `opt[4][100]` trivially: it's the j that reach the minimum in the for loop we've done. This value will be useful for calculating the others `dp[4][i]` because it give us some constraint for the remaining `dp[4][i]` :
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/08.png" alt="" />
-  <figcaption>opt[4][100] set respectively an upper bound and lower bound for opt[4][i₁] and opt[4][i₂] for 0 ≤ i₁ ≤ 100 ≤ i₂ ≤&nbsp;n.</figcaption>
+  <figcaption><code>opt[4][100]</code> set respectively an upper bound and lower bound for <code>opt[4][i₁]</code> and <code>opt[4][i₂]</code> for 0 ≤ i₁ ≤ 100 ≤ i₂ ≤&nbsp;n.</figcaption>
 </figure>
 
--   Now we will have to calculate _dp\[4\]\[i₁\]_ for _i₁_ ∈ \[0,99\] and _i₂_ ∈ \[101,199\]. We can do it recursively (this has the smell of D&C!). Notice that the values across which we have to iterate j for calculating _dp\[4\]\[i\]_ are split by _opt\[4\]\[100\]_. This definitely has the smell of D&C!
+-   Now we will have to calculate `dp[4][i₁]` for _i₁_ ∈ \[0,99\] and _i₂_ ∈ \[101,199\]. We can do it recursively (this has the smell of D&C!). Notice that the values across which we have to iterate j for calculating `dp[4][i]` are split by `opt[4][100]`. This definitely has the smell of D&C!
 
 The D&C trick
 
-We will create a function _compute(k, L, R, optL, optR)_ that will:
+We will create a function `compute(k, L, R, optL, optR)` that will:
 
--   Calculate _dp\[k\]\[i\]_ for every _i_ ∈ \[L, R\]
--   It will assume that _dp\[k - 1\]\[i\]_ is already calculated.
--   It will assume that _opt\[k\]\[L..R\]_ is between _\[optL..optR\]_.
+-   Calculate `dp[k][i]` for every _i_ ∈ \[L, R\]
+-   It will assume that `dp[k - 1][i]` is already calculated.
+-   It will assume that `opt[k][L..R]` is between _\[optL..optR\]_.
 
 Then we will do:
 
@@ -132,14 +131,14 @@ for(int k = 1 ; k<K ; k++) {
 }
 ```
 
-_compute(k, L, R, optL, optR)_ is relatively straightforward: we will generalize what we did when calculating _dp\[4\]\[i\]_ in the analyzed example:
+`compute(k, L, R, optL, optR)` is relatively straightforward: we will generalize what we did when calculating `dp[4][i]` in the analyzed example:
 
 1.  If _L = R_, we calculate the formula by hand  
     (by iterating through _optL ≤ j ≤ optR_).
-2.  If not, we will set _M = (L+R) / 2_ and calculate _dp\[k\]\[M\]_ (and _opt\[k\]\[M\]_) by iterating through _optL ≤ j ≤ optR._
+2.  If not, we will set _M = (L+R) / 2_ and calculate `dp[k][M]` (and `opt[k][M]`) by iterating through _optL ≤ j ≤ optR._
 3.  We will then recursively call:  
-    a. _compute(k, L, M-1, optL, opt\[k\]\[M\])_  
-    b. _compute(k, M, R, opt\[k\]\[M\], optR)_
+    a. `compute(k, L, M-1, optL, opt[k][M])`  
+    b. `compute(k, M, R, opt[k][M], optR)`
 
 The code:
 
@@ -169,7 +168,7 @@ void compute(int L, int R, int optL, int optR){
 ```
 
 This is O(K N log N) … what? Why?  
-Because _compute(k, 0, N, 0, N)_ is O(N log N):
+Because `compute(k, 0, N, 0, N)` is O(N log N):
 
 1.  The recursion tree's height is _log(N)_ because at each time, we split _\[L,R\]_ by half and we stop recursing when _L = R_.
 2.  Let's analyze the work done by all the calls from the same height (we will call this set of calls a level):  
@@ -179,7 +178,7 @@ Because _compute(k, 0, N, 0, N)_ is O(N log N):
     c. So the total work doesn't exceed O(N): each _0 ≤ j ≤ N_ is iterated only by one call from the level.  
     d. We have a total O(N) work for each level height.
 
-Combining (1) and (2), we demonstrated that the entire recursion tree of compute(k, 0, N, 0, N) is O(N log N) for every k.
+Combining (1) and (2), we demonstrated that the entire recursion tree of `compute(k, 0, N, 0, N)` is O(N log N) for every k.
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/09.gif" alt="" />
@@ -192,10 +191,10 @@ Notice that the D&C is applied K times (for each K). The general case of the D&C
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/10.png" alt="" />
-  <figcaption>Notice that cost(i,j) may depend on a recursive call&nbsp;f(j).</figcaption>
+  <figcaption>Notice that <code>cost(i,j)</code> may depend on a recursive call&nbsp;<code>f(j)</code>.</figcaption>
 </figure>
 
-That satisfies _opt\[i\]_ is monotonous:
+That satisfies `opt[i]` is monotonous:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/11.png" alt="" />
@@ -203,10 +202,10 @@ That satisfies _opt\[i\]_ is monotonous:
 </figure>
 
 Then we can apply D&C: computing all _f(i)_ for every _i_ ∈ \[0,N\] in a recursive way:  
-We will have to _compute(L, R, optL, optR)_ that will calculate _f(i)_ for _i_ ∈ \[L, R\]. The implementation is equal to the explained implementation in the last subsection. Each call will compute _f(M)_ and _opt\[M\]_ for _M = (L+R) / 2_ by looping _optL ≤ j ≤ optR_ and then do the recursive calls:
+We will have to `compute(L, R, optL, optR)` that will calculate _f(i)_ for _i_ ∈ \[L, R\]. The implementation is equal to the explained implementation in the last subsection. Each call will compute _f(M)_ and `opt[M]` for _M = (L+R) / 2_ by looping _optL ≤ j ≤ optR_ and then do the recursive calls:
 
--   _compute(L, M, optL, opt\[M\])_
--   _compute(M, R, opt\[M\], optR)_
+-   `compute(L, M, optL, opt[M])`
+-   `compute(M, R, opt[M], optR)`
 
 ### Recognizing when "D&C trick" problems
 
