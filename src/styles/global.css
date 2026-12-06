@@ -71,8 +71,8 @@ img {
 
 .prose {
 	font-family: var(--font-serif);
-	font-size: 16px; /* like karpathy.github.io */
-	line-height: 26px;
+	font-size: 18px; /* between Medium (20px) and karpathy.github.io (16px) */
+	line-height: 29px;
 	letter-spacing: -0.003em;
 }
 
