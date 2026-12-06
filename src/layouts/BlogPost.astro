@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
+import Comments from '../components/Comments.astro';
 import Footer from '../components/Footer.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { AUTHOR } from '../consts';
@@ -39,6 +40,8 @@ const { title, description, pubDate, minutes, headings = [] } = Astro.props;
 					<slot />
 				</div>
 			</article>
+
+			<Comments />
 
 			<a href="/" class="back back-bottom">← All posts</a>
 		</main>
