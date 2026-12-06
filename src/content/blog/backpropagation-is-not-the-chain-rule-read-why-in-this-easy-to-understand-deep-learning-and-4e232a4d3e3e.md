@@ -18,30 +18,30 @@ If you already know Deep Learning concepts, **skip to section 6.**
 
 ### 0\. What is a Neural Network?
 
-A significant simplification: a formula that takes an ℝⁿ vector and returns a prediction, for instance, a probability between _\[0,1\]_ if it's a binary classifier.
+A significant simplification: a formula that takes an $\mathbb{R}^n$ vector and returns a prediction, for instance, a probability between $[0,1]$ if it's a binary classifier.
 
-This function is made by composing many functions that successively transform the input ℝⁿ vector to other ℝᵏ vectors:
+This function is made by composing many functions that successively transform the input $\mathbb{R}^n$ vector to other $\mathbb{R}^k$ vectors:
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/02.png)
 
-Typically, each step consists of a linear transformation (for transforming ℝᵃ to ℝᵇ) and a non-linear function applied coordinate by coordinate at each step:
+Typically, each step consists of a linear transformation (for transforming $\mathbb{R}^a$ to $\mathbb{R}^b$) and a non-linear function applied coordinate by coordinate at each step:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/03.png" alt="" />
   <figcaption>g(x) popularly is the function max(x,0) named&nbsp;ReLU</figcaption>
 </figure>
 
-The entries of *W*ₜ and *b*ₜ are _parameters_: they start in a random value, and we change them to improve the prediction by an optimization algorithm. Generally, we call θ to the set of all the parameters θ = { *W*ₜ *b*ₜ | _t_ }
+The entries of $W_t$ and $b_t$ are _parameters_: they start in a random value, and we change them to improve the prediction by an optimization algorithm. Generally, we call $\theta$ to the set of all the parameters $\theta = \{ W_t, b_t \mid t \}$
 
 ### 1\. 101 Machine Learning Concepts
 
-To know if we are improving the prediction, we need to have a set of inputs for which we know the desired output: _{ (x, y) | x_ ∈ℝⁱⁿ _y_ ∈ ℝᵒᵘᵗ_}._ We call it _labeled data_. Generally, we split the data into two sets, one used for adjusting the parameters called _training data_ and the other to ensure how good the predictions in samples not used by the optimization algorithm called _validation data_: after all, the purpose of the model is always using it in future data, not seen by the optimization algorithm. Improving the prediction for the training data where we know the desired output is also called _supervised learning_. We also call _training_ for the execution of the optimization algorithm.
+To know if we are improving the prediction, we need to have a set of inputs for which we know the desired output: $\{ (x, y) \mid x \in \mathbb{R}^{\text{in}},\ y \in \mathbb{R}^{\text{out}} \}$. We call it _labeled data_. Generally, we split the data into two sets, one used for adjusting the parameters called _training data_ and the other to ensure how good the predictions in samples not used by the optimization algorithm called _validation data_: after all, the purpose of the model is always using it in future data, not seen by the optimization algorithm. Improving the prediction for the training data where we know the desired output is also called _supervised learning_. We also call _training_ for the execution of the optimization algorithm.
 
 These concepts are not specifically related to _Deep Learning_ but are used for all the _machine learning_ algorithms. Machine Learning is just the study of the algorithms that use data for making predictions (they _"learn"_ from the data).
 
 ### 2\. How do we optimize the parameters θ?
 
-Optimizing the models is finding values of the parameters (_W_, _b_ matrices we've seen) that improve the prediction. To measure how good a prediction is, we use a **_loss function_**. The loss function depends on the problem we want to solve. For instance, for binary classification, we use the _binary cross entropy_:
+Optimizing the models is finding values of the parameters ($W$, $b$ matrices we've seen) that improve the prediction. To measure how good a prediction is, we use a **_loss function_**. The loss function depends on the problem we want to solve. For instance, for binary classification, we use the _binary cross entropy_:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/04.png" alt="" />
@@ -52,7 +52,7 @@ Why not optimize the "error rate" directly? First, it's **not a continuous funct
 
 ### 3\. Why do we need the gradient?
 
-Then, to find optimal values of _W_ and _b_, we make **_gradient descent_**, which consists of calculating the derivative of the loss function with respect to each parameter and updating the parameter, "moving" it in the opposite direction: subtracting to the parameter the gradient multiplied by a small constant (something like 1e-3).
+Then, to find optimal values of $W$ and $b$, we make **_gradient descent_**, which consists of calculating the derivative of the loss function with respect to each parameter and updating the parameter, "moving" it in the opposite direction: subtracting to the parameter the gradient multiplied by a small constant (something like 1e-3).
 
 The vector of the derivatives to each variable is called the _gradient_:
 
@@ -71,9 +71,9 @@ Intuitively, it can be seen as we are climbing down a hill, always taking steps 
 
 We will note the loss function by the letter _J,_ which is the typical notation in Deep Learning literature.
 
-Notice that although the input of a neural network during training is the training data samples, the input variables of _J_ are the weights. Of course, _J_ depends on the training data, but when optimizing the model (during training), we consider the data fixed: we can’t change the data; we must change the parameters to predict the samples correctly.
+Notice that although the input of a neural network during training is the training data samples, the input variables of $J$ are the weights. Of course, $J$ depends on the training data, but when optimizing the model (during training), we consider the data fixed: we can’t change the data; we must change the parameters to predict the samples correctly.
 
-The results of _J_ will be different if the calculation considers another dataset or a different dataset split (for instance, if we evaluate the loss in the validation set). We say that the model generalizes well if J is minimized for the training data; we also observe a reduction in _J_ for data not used for training. That's why the validation data is essential: to check if the obtained model generalizes properly.
+The results of $J$ will be different if the calculation considers another dataset or a different dataset split (for instance, if we evaluate the loss in the validation set). We say that the model generalizes well if J is minimized for the training data; we also observe a reduction in $J$ for data not used for training. That's why the validation data is essential: to check if the obtained model generalizes properly.
 
 ### 4\. Just let's focus on the gradients.
 
@@ -91,14 +91,14 @@ This can be cumbersome, but it's mechanical; we have a set of rules of how to ca
   <figcaption>If the formula we have is a composition of function we can apply the "Chain Rule" (like f(x) = sin(log(x))).</figcaption>
 </figure>
 
-Let's forget we have a neural network. Let's think we have a formula whose input variables are _a_,_b_,_c_ and which output is _l_:
+Let's forget we have a neural network. Let's think we have a formula whose input variables are $a$,$b$,$c$ and which output is $l$:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/09.png" alt="" />
   <figcaption>We could have written = ((a+b).max(b,c))², but we decided to name the intermediate results to refer to them&nbsp;later.</figcaption>
 </figure>
 
-Our final goal is to calculate the gradient of the output _l_ with respect to their inputs _a,b,c_:
+Our final goal is to calculate the gradient of the output $l$ with respect to their inputs $a, b, c$:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/10.png" alt="" />
@@ -116,7 +116,7 @@ Now, we have a formula where one of the factors we know:
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/12.png)
 
-The other factor is the derivative of _p_ with respect to _a._ Notice the problem is similar to the one we had initially (which was the derivative of _l_ with respect to _a_). But now, _p_ is a variable that is "closer" to an in the dependency graph:
+The other factor is the derivative of $p$ with respect to _a._ Notice the problem is similar to the one we had initially (which was the derivative of $l$ with respect to $a$). But now, $p$ is a variable that is "closer" to an in the dependency graph:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/13.png" alt="" />
@@ -130,9 +130,9 @@ We can apply successively an analogous reasoning to calculate what we want:
   <figcaption>All this example belong to <a href="https://github.com/mariano22/llm-austral/">a course I dictated</a> for LLMs from Zero (in Spanish) at Austral University.</figcaption>
 </figure>
 
-**Note:** In math, the word derivative (of a function) is indistinguishably used for the function (the abstract formula) to calculate the derivative at any input or the value of the derivative at a specific input. In our particular case, on the _i-th_ step of gradient descent, we have one specific weight assignation θᵢ, and to calculate the update, we need to calculate the gradient for that specific input of _J_. So, **we need the value of the derivative** at a certain point. We don't need the abstract derivative formula.
+**Note:** In math, the word derivative (of a function) is indistinguishably used for the function (the abstract formula) to calculate the derivative at any input or the value of the derivative at a specific input. In our particular case, on the _i-th_ step of gradient descent, we have one specific weight assignation $\theta_i$, and to calculate the update, we need to calculate the gradient for that specific input of $J$. So, **we need the value of the derivative** at a certain point. We don't need the abstract derivative formula.
 
-During this process, we calculate the derivative of _l_ with respect to each variable. And we do so from closer to _l_ variables, to the ones that are furthermost. We can apply the chain rule to go "one step further." If we have the derivative (of _l_) with respect to _p_, we can calculate the derivative (of _l_) with respect to _m_ (knowing the relationship between _m_ and _p_). With the derivative (of _l_) with respect to _m_, we can calculate the derivative (of _l_) with respect to _a_ (knowing the relationship between _a_ and _m_):
+During this process, we calculate the derivative of $l$ with respect to each variable. And we do so from closer to $l$ variables, to the ones that are furthermost. We can apply the chain rule to go "one step further." If we have the derivative (of $l$) with respect to $p$, we can calculate the derivative (of $l$) with respect to $m$ (knowing the relationship between $m$ and $p$). With the derivative (of $l$) with respect to $m$, we can calculate the derivative (of $l$) with respect to $a$ (knowing the relationship between $a$ and $m$):
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/15.png)
 
@@ -140,13 +140,13 @@ During this process, we calculate the derivative of _l_ with respect to each var
 
 So, the **backpropagation algorithm** is essentially:
 
-1.  We will calculate gradient(x) = the derivative of l with respect to x.
-2.  The basic case is when x = l. Then gradient(x) = 1.
+1.  We will calculate $\text{gradient}(x) = \frac{\partial l}{\partial x}$, the derivative of $l$ with respect to $x$.
+2.  The basic case is when $x = l$. Then $\text{gradient}(x) = 1$.
 3.  Then, we visit the variables in the inverse [topological sort](https://en.wikipedia.org/wiki/Topological_sorting) of the dependency graph of the formula.
-4.  When we visit the node x that points to node y (x → y in the graph), gradient(x) = gradient(y) . "derivate of y with respect to x".  
-    The “derivate of y with respect to x” will depend on the formula that the dependency x → y represents.
+4.  When we visit the node $x$ that points to node $y$ ($x \to y$ in the graph), $\text{gradient}(x) = \text{gradient}(y) \cdot \frac{\partial y}{\partial x}$, where $\frac{\partial y}{\partial x}$ is the derivative of $y$ with respect to $x$.  
+    That derivative will depend on the formula that the dependency $x \to y$ represents.
 
-What happens if you have two children in the dependency graph? (x → y₁, x → y₂). We will see in _section 7_ how to deal with that case and why this is, in my opinion, a main source of misunderstandings.
+What happens if you have two children in the dependency graph? ($x \to y_1$, $x \to y_2$). We will see in _section 7_ how to deal with that case and why this is, in my opinion, a main source of misunderstandings.
 
 ### 5\. Now let's go back to neural network
 
@@ -157,11 +157,11 @@ Neural networks are essentially formulas but more complex. For instance, let's t
   <figcaption>Each input sample consists of 5 numbers: x₁ to x₅, so the input is a ℝ⁵ vector. As we said, the hidden layer is a ℝ⁶ vector h, which is obtained as a linear transformation plus a non-linear applied on each coordinate, so we have h = ReLU(x.W + b). W and b contain parameters that are initially random and then optimized for the predictions that fit the sample&nbsp;data.</figcaption>
 </figure>
 
-The last diagram represents the inputs, outputs, and intermediate results (we call them _activations_). However, the outcome depends not only on the input data but also on the parameters. Where are the parameters represented? The parameters at _W_ indicate how _x_ are combined for each _h_. Each matrix entry Wᵢⱼ is the weighting of xᵢ in the equation of hⱼ. _b_ is not represented explicitly, but for each hⱼ, a bⱼ exists that will be added to the linear combination of _x_ (before applying ReLU).
+The last diagram represents the inputs, outputs, and intermediate results (we call them _activations_). However, the outcome depends not only on the input data but also on the parameters. Where are the parameters represented? The parameters at $W$ indicate how $x$ are combined for each $h$. Each matrix entry $W_{ij}$ is the weighting of $x_i$ in the equation of $h_j$. $b$ is not represented explicitly, but for each $h_j$, a $b_j$ exists that will be added to the linear combination of $x$ (before applying ReLU).
 
 But again, where are the parameters represented? The diagram is the most popular representation of a neural network computation but doesn't explicitly represent the parameters!?
 
-In my experience as a teacher, this is one of the two significant sources of confusion for people who start a journey in Deep Learning: they see the diagram and think that backpropagation calculates the gradient with respect to x, which is incorrect. Again, remember that the gradient is with respect to the parameters (the numbers that are in _W_ and _b_ matrices).
+In my experience as a teacher, this is one of the two significant sources of confusion for people who start a journey in Deep Learning: they see the diagram and think that backpropagation calculates the gradient with respect to x, which is incorrect. Again, remember that the gradient is with respect to the parameters (the numbers that are in $W$ and $b$ matrices).
 
 Probably a more fair representation of all the numbers (inputs **and parameters**) that are involved in the calculation is this other way of representing it (notice that this is a different network) :
 
@@ -190,24 +190,24 @@ Let's go back to our toy equation example:
   <figcaption>The analysis of the derivative of l with respect to a was covered in section&nbsp;3.</figcaption>
 </figure>
 
-But now let's focus on the derivative of _l_ with respect to _b_: so remembering our method, we will first calculate the derivatives of _l_ with respect to the variables that are "closer" to _l_, so seeing the diagram:
+But now let's focus on the derivative of $l$ with respect to $b$: so remembering our method, we will first calculate the derivatives of $l$ with respect to the variables that are "closer" to $l$, so seeing the diagram:
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/21.png)
 
-We calculate the derivative of _l_ with respect to _p, m, n_:
+We calculate the derivative of $l$ with respect to _p, m, n_:
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/22.png)
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/23.png)
 
-Now, calculating the derivative of _l_ with respect to _b_ is not as easy because we can't apply the Chain Rule we saw:
+Now, calculating the derivative of $l$ with respect to $b$ is not as easy because we can't apply the Chain Rule we saw:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/24.png" alt="" />
   <figcaption>For applying this, it must be h(x) = f(g(x)). But int this case we have l(b) = p(m(b),&nbsp;n(b)).</figcaption>
 </figure>
 
-How do we calculate the derivative of _l(b) = p(m(b), n(b))_?
+How do we calculate the derivative of $l(b) = p(m(b), n(b))$?
 
 For that, we need to use the multivariate chain rule:
 
@@ -221,13 +221,19 @@ So, in the case of the formula that we presented at the beginning of the section
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/26.png)
 
 In the backpropagation algorithm (section 4), we must modify the step 4:  
-When we visit a node x, we iterate through all the others node yᵢ such x→ yᵢ and _gradient(x) = sum( gradient(yᵢ). "derivate of yᵢ with respect to x” | ∀ i )_
+When we visit a node $x$, we iterate through all the others node $y_i$ such $x \to y_i$ and
 
-**Note:** Most of the implementations of the backpropagation algorithm are slightly different: as the node yᵢ is the one that "uses" the value of x, it's probably the one that knows which operation performs yᵢ(x), so it's the one that knows how to calculate “derivate of yᵢ with respect to x.” So usually, in most implementations of backpropagation, when we visit certain node _a_, we assume that _gradient(a)_ is already calculated (which is true for the initial node as we can set _gradient(l) = 1_), and iterate through _b_, the parents node of a (_b → a_). As we are in node _a_, we know how to calculate the _"derivate of a with respect to b"_ so we add to _gradient(b) the_ respective contribution of _b → a_
+$$
+\text{gradient}(x) = \sum_i \text{gradient}(y_i) \cdot \frac{\partial y_i}{\partial x}
+$$
 
-_gradient(b) += gradient(a) . “derivate of a with respect to b”_
+That is, we add up, for every child $y_i$, its gradient times the derivative of $y_i$ with respect to $x$.
 
-Then, when we reach b with the inverse topological sort, it means that we had visited all their children, and gradient(b) is calculated properly (assuming it started at 0).
+**Note:** Most of the implementations of the backpropagation algorithm are slightly different: as the node $y_i$ is the one that "uses" the value of $x$, it's probably the one that knows which operation performs $y_i(x)$, so it's the one that knows how to calculate the derivative of $y_i$ with respect to $x$, $\frac{\partial y_i}{\partial x}$. So usually, in most implementations of backpropagation, when we visit certain node $a$, we assume that $\text{gradient}(a)$ is already calculated (which is true for the initial node as we can set $\text{gradient}(l) = 1$), and iterate through $b$, the parents node of $a$ ($b \to a$). As we are in node $a$, we know how to calculate the derivative of $a$ with respect to $b$, $\frac{\partial a}{\partial b}$, so we add to $\text{gradient}(b)$ the respective contribution of $b \to a$:
+
+`gradient(b) += gradient(a) * "derivative of a with respect to b"`
+
+Then, when we reach $b$ with the inverse topological sort, it means that we had visited all their children, and $\text{gradient}(b)$ is calculated properly (assuming it started at 0).
 
 The backpropagation algorithm relies on visiting all the edges of the calculation dependency graph. The described alternative implementation is just another way of visiting all the edges of the graph: we can visit them either from the nodes they come from or from the nodes they come in.
 
@@ -249,7 +255,7 @@ From my perspective, the univariate chain rule is intuitive: to obtain the chang
 
 However, the multivariate version is not trivial for me. It’s not intuitive that you “add” the gradients independently (without considering some interaction between them). If you look at the demonstration, it’s clear why it’s like that, though (that’s why **I think demonstrations are fantastic**, as we gain intuition). You can read the deeper explanation of the multivariate chain rule in [this book](https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/multivariable-calculus.html) (which is the best Deep Learning book at the moment I wrote the article, in my opinion).
 
-**Note:** notice that luckily for us, it's like that, and we don't need to consider any interaction between the gradient, as this would modify the complexity of the backpropagation algorithm, which with this formulation is still O(N+M) (being N and M respectively the vertex and edges of the calculation dependency graph).
+**Note:** notice that luckily for us, it's like that, and we don't need to consider any interaction between the gradient, as this would modify the complexity of the backpropagation algorithm, which with this formulation is still $O(N+M)$ (being $N$ and $M$ respectively the vertex and edges of the calculation dependency graph).
 
 ### 9\. Why does this thing matter?
 
@@ -276,15 +282,19 @@ Also, even in 2 hidden layers of a neural network, is important the multivariate
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/29.jpeg)
 
-Let's call h₁ h₂ h₃ h₄ the first hidden layer, g₁ g₂ g₃ g₄ the second one, and output₁ output₂ the final outputs. Let's analyze the gradient of output₁ with respect to the single weight w₁₁. If we expand the formula of output₁:
+Let's call $h_1, h_2, h_3, h_4$ the first hidden layer, $g_1, g_2, g_3, g_4$ the second one, and $\text{output}_1, \text{output}_2$ the final outputs. Let's analyze the gradient of $\text{output}_1$ with respect to the single weight $w_{11}$. If we expand the formula of $\text{output}_1$:
 
-output₁ = c₁ g₁(h₁) + c₂ g₂(h₁) + c₃ g₃(h₁) + c₄ g₄(h₁)
+$$
+\text{output}_1 = c_1\, g_1(h_1) + c_2\, g_2(h_1) + c_3\, g_3(h_1) + c_4\, g_4(h_1)
+$$
 
-But h₁ h₂ h₃ h₄ are function of w₁₁ so we have
+But $h_1, h_2, h_3, h_4$ are function of $w_{11}$ so we have
 
-output₁ = c₁ g₁(h₁(w₁₁)) + c₂ g₂(h₁(w₁₁)) + c₃ g₃(h₁(w₁₁)) + c₄ g₄(h₁(w₁₁))
+$$
+\text{output}_1 = c_1\, g_1(h_1(w_{11})) + c_2\, g_2(h_1(w_{11})) + c_3\, g_3(h_1(w_{11})) + c_4\, g_4(h_1(w_{11}))
+$$
 
-So then, for calculating the ∂output₁ / ∂w₁₁, we are applying the multivariate chain rule somewhere!
+So then, for calculating $\frac{\partial\, \text{output}_1}{\partial w_{11}}$, we are applying the multivariate chain rule somewhere!
 
 ## Recap & About Me
 

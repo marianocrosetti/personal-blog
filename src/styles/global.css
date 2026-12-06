@@ -199,6 +199,10 @@ img {
 	color: var(--text-muted);
 }
 
+.prose .katex {
+	font-size: 1.05em; /* KaTeX defaults to 1.21em, too big next to the serif text */
+}
+
 .prose .katex-display {
 	overflow-x: auto;
 	overflow-y: hidden;
