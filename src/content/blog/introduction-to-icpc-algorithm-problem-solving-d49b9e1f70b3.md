@@ -2,6 +2,7 @@
 title: "Introduction to ICPC algorithm problem solving"
 description: "Roadmap for learning how to crack coding challenges in a competition or interview!"
 pubDate: "2022-11-17T14:29:45.000Z"
+thumbnail: "/images/introduction-to-icpc-algorithm-problem-solving-d49b9e1f70b3/01.jpeg"
 tags: ["interview", "competitive-programming", "coding-interviews", "data-structures", "algorithms"]
 ---
 Roadmap for learning how to crack coding challenges in a competition or interview!

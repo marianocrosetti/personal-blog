@@ -2,6 +2,7 @@
 title: "REPL might be essential for AI problem-solving"
 description: "Note: this is an unfinished post. I took time to refine."
 pubDate: "2026-02-18T14:30:54.000Z"
+thumbnail: "/images/repl-might-be-essential-for-ai-problem-solving-f04779328ede/01.png"
 tags: ["problem-solving", "repl", "software-engineering", "llm", "generative-ai-tools"]
 ---
 **Note:** this is an unfinished post. I took time to refine.

@@ -2,6 +2,7 @@
 title: "My 3-days experience using Github Copilot: surprisingly smart!"
 description: "Github Copilot is an editor extension launched by Github which makes code suggestions while you are programming."
 pubDate: "2021-12-29T21:24:29.000Z"
+thumbnail: "/images/my-3-days-experience-using-github-copilot-surprisingly-smart-3c6e59fa0bc9/01.png"
 updatedDate: "2022-09-13T19:51:49.783Z"
 tags: ["github-copilot", "code-generation", "generative-model", "product-design", "programming"]
 ---

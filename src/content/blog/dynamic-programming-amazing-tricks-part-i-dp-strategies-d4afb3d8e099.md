@@ -2,6 +2,7 @@
 title: "Dynamic Programming amazing tricks! — Part I — DP strategies"
 description: "Never before seen tricks and perspective so that you can think and solve Dynamic Programming Problems!"
 pubDate: "2022-10-18T13:25:24.000Z"
+thumbnail: "/images/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/01.jpeg"
 updatedDate: "2022-10-23T23:52:09.021Z"
 tags: ["algorithms", "faamg", "interview-preparation", "competitive-programming", "data-structures"]
 ---

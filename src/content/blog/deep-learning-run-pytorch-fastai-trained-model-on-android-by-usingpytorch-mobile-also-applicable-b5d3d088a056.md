@@ -2,6 +2,7 @@
 title: "Deep Learning: Run Pytorch+FastAI trained model on Android by using Pytorch Mobile (also applicable to iOS)"
 description: "In this brief blog entry I will train a simple classifier using the FastAI library and explain how to run it on a simple demo Android App by using Pytorch…"
 pubDate: "2021-07-30T23:11:18.000Z"
+thumbnail: "/images/deep-learning-run-pytorch-fastai-trained-model-on-android-by-usingpytorch-mobile-also-applicable-b5d3d088a056/01.jpeg"
 updatedDate: "2021-08-03T11:50:53.687Z"
 tags: ["deep-learning", "android", "pytorch", "ios", "fastai"]
 ---
