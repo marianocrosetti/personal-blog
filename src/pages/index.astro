@@ -21,11 +21,6 @@ const posts = (await getCollection('blog')).sort(
 				<img class="avatar" src={AUTHOR.avatar} alt={AUTHOR.name} width="88" height="88" />
 				<h1>{AUTHOR.name}</h1>
 				<p class="bio">{AUTHOR.bio.map((line) => <span>{line}</span>)}</p>
-				<p class="about">
-					Software engineer from Rosario, Argentina, working on AI and machine learning, with a
-					competitive programming background. Here I write about algorithms, dynamic programming,
-					deep learning and software engineering.
-				</p>
 				<nav class="links">
 					{AUTHOR.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
 				</nav>
@@ -78,12 +73,6 @@ const posts = (await getCollection('blog')).sort(
 	}
 	.bio span {
 		display: block;
-	}
-	.about {
-		font-family: var(--font-serif);
-		font-size: 18px;
-		line-height: 28px;
-		margin: 0 0 20px;
 	}
 	.links {
 		display: flex;
