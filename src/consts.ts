@@ -11,10 +11,10 @@ export const AUTHOR = {
 	// Same bio as the Medium profile.
 	// One entry per line.
 	bio: [
-		'Research Engineer @ Aleph (YC S21)',
+		'Research Engineer @ Aleph (YC S21) 🧠',
 		'Ex-Google',
-		'ICPC LATAM Champion (defeated Berkeley, Stanford & ETH)',
-		'Only posts that add VALUE',
+		'ICPC LATAM Champion 🏆 (defeated Berkeley, Stanford & ETH)',
+		'Only posts that add VALUE 📈',
 	],
 	links: [
 		{ label: 'Website', href: 'https://www.marianocrosetti.com' },
