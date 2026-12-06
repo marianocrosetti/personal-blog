@@ -51,7 +51,7 @@ Referring back to our definitions of programs vs processes:
 
 _(3) Some ECR methodologies, such as TDD, also rely on tight feedback loops. TDD arguably offers advantages over REPL development with respect to reproducibility_⁽⁴⁾_. However, a REPL does not require rebuilding the full state on every iteration, which, for certain tasks, can be prohibitively expensive or even impossible._
 
-_(4) REPL can be equipped with operations such as_ save\_state _and_ rollback()_, allowing the system to rewind to a previous state when necessary or preserve the information of a given state for later reproduction._
+_(4) REPL can be equipped with operations such as_ `save_state` _and_ `rollback()`_, allowing the system to rewind to a previous state when necessary or preserve the information of a given state for later reproduction._
 
 ### Problems that can be solved by REPL
 
