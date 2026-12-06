@@ -20,7 +20,7 @@ const posts = (await getCollection('blog')).sort(
 			<section class="profile">
 				<img class="avatar" src={AUTHOR.avatar} alt={AUTHOR.name} width="88" height="88" />
 				<h1>{AUTHOR.name}</h1>
-				<p class="bio">{AUTHOR.bio}</p>
+				<p class="bio">{AUTHOR.bio.map((line) => <span>{line}</span>)}</p>
 				<p class="about">
 					Software engineer from Rosario, Argentina, working on AI and machine learning, with a
 					competitive programming background. Here I write about algorithms, dynamic programming,
@@ -75,6 +75,9 @@ const posts = (await getCollection('blog')).sort(
 	.bio {
 		color: var(--text-muted);
 		margin: 0 0 20px;
+	}
+	.bio span {
+		display: block;
 	}
 	.about {
 		font-family: var(--font-serif);

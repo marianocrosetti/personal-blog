@@ -9,7 +9,12 @@ export const AUTHOR = {
 	name: 'Mariano Crosetti',
 	avatar: '/avatar.jpg',
 	// Same bio as the Medium profile.
-	bio: 'Research Engineer @ Aleph (YC S21) · Only posts that add VALUE · ICPC LATAM Champion (defeated Berkeley, Stanford & ETH) · Ex-Google',
+	// One entry per line.
+	bio: [
+		'Research Engineer @ Aleph (YC S21)',
+		'Only posts that add VALUE · ICPC LATAM Champion (defeated Berkeley, Stanford & ETH)',
+		'Ex-Google',
+	],
 	links: [
 		{ label: 'Website', href: 'https://www.marianocrosetti.com' },
 		{ label: 'X', href: 'https://x.com/MarianoCrosetti' },
