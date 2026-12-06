@@ -74,20 +74,26 @@ const posts = (await getCollection('blog')).sort(
 	.bio span {
 		display: block;
 	}
+	/* Text links separated by dots (like overreacted.io / karpathy.github.io). */
 	.links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
+		font-size: 15px;
+		color: var(--text-muted);
 	}
 	.links a {
-		font-size: 14px;
 		text-decoration: none;
-		padding: 6px 14px;
-		border-radius: 100px;
-		background: var(--pill-bg);
+	}
+	.links a:not(:last-child)::after {
+		content: '·';
+		display: inline-block; /* keeps the dot out of the hover underline */
+		margin: 0 10px;
+		color: var(--text-muted);
 	}
 	.links a:hover {
-		background: var(--border-strong);
+		color: var(--text);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.card {
