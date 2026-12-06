@@ -10,8 +10,9 @@ export function readingTime(post: CollectionEntry<'blog'>): number {
 export function thumbnail(post: CollectionEntry<'blog'>): string | undefined {
 	if (post.data.thumbnail) return post.data.thumbnail;
 	const body = post.body ?? '';
-	const match = body.match(/<img[^>]+src="([^"]+)"/) ?? body.match(/!\[[^\]]*\]\(([^)\s]+)/);
-	return match?.[1];
+	// Whichever comes first in the text: an <img src="..."> or a Markdown ![](...) image.
+	const match = body.match(/<img[^>]+src="([^"]+)"|!\[[^\]]*\]\(([^)\s]+)/);
+	return match?.[1] ?? match?.[2];
 }
 
 export function formatDate(date: Date): string {
