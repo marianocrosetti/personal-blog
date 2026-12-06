@@ -2,7 +2,7 @@
 title: "Backpropagation is not the Chain Rule; Read why in this easy-to-understand Deep Learning and backpropagation introduction! (+books recommended)"
 description: "Backpropagation was always a mind-blowing concept, as many others taught at university (others that I consider to have the same effect on the students are…"
 pubDate: "2025-01-07T18:04:42.000Z"
-thumbnail: "/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/01.jpeg"
+thumbnail: "/thumbnails/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e.png"
 updatedDate: "2025-02-12T12:10:27.306Z"
 tags: ["deep-learning", "neural-networks", "chain-rule", "pytorch", "calculus"]
 ---

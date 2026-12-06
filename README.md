@@ -18,6 +18,8 @@ Por defecto, la home muestra como miniatura la primera imagen del post. Para ele
 thumbnail: "/images/<slug>/04.png"
 ```
 
+La miniatura puede ser una imagen que no aparece en el post (por ejemplo, un recorte): guardala en `public/thumbnails/<slug>.png` y usá `thumbnail: "/thumbnails/<slug>.png"`.
+
 ## Soporte LaTeX
 
 `remark-math` + `rehype-katex` están configurados: escribí `$inline$` o `$$bloque$$` en cualquier `.md` y se renderiza con KaTeX en build time.
