@@ -354,7 +354,7 @@ We can solve it by the following recursive function:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/09.png" alt="" />
-  <figcaption>r, b, i indicates <code>lastRed</code>, <code>lastBlue</code> and <code>currentPosition</code> respectively.</figcaption>
+  <figcaption>$r, b, i$ indicates <code>lastRed</code>, <code>lastBlue</code> and <code>currentPosition</code> respectively.</figcaption>
 </figure>
 
 $f$ is calculating the cost of splitting the sequence of `[currentPosition, N)` (from `currentPosition` to the end), considering that in the past `lastRed` was the latest position painted by red (and `lastBlue` was the latest position painted by blue).

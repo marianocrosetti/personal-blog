@@ -57,7 +57,7 @@ With the last idea, we can write a recursive function $f(k, i)$ that calculates 
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/03.png" alt="" />
-  <figcaption>Then, the answer can be obtained by calling <code>f(K,0)</code>. Note: <code>C[i,j]</code> is the boat's discomfort by putting all the consecutive people from position i to j into a ship. We can calculate it in O(1) by precalculating O(N²) with <a href="https://www.youtube.com/watch?v=WibxoqMSMCw&amp;ab_channel=ProfoundAcademy">2D range sum&nbsp;queries.</a></figcaption>
+  <figcaption>Then, the answer can be obtained by calling <code>f(K,0)</code>. Note: <code>C[i,j]</code> is the boat's discomfort by putting all the consecutive people from position $i$ to $j$ into a ship. We can calculate it in $O(1)$ by precalculating $O(N^2)$ with <a href="https://www.youtube.com/watch?v=WibxoqMSMCw&amp;ab_channel=ProfoundAcademy">2D range sum&nbsp;queries.</a></figcaption>
 </figure>
 
 From [Part I](/blog/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/), we know that if we have a recursive function, we can pass it to a “Top-Down” DP implementation by memorizing the states and obtaining the complexity:
@@ -76,7 +76,7 @@ For this particular problem, it verifies that:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/06.png" alt="" />
-  <figcaption><code>opt[k][i]</code> is monotonous at i: when we increase i, the optimal split never move&nbsp;left.</figcaption>
+  <figcaption><code>opt[k][i]</code> is monotonous at $i$: when we increase $i$, the optimal split never move&nbsp;left.</figcaption>
 </figure>
 
 These are the **criteria** that will allow us to apply D&C Trick:
@@ -111,7 +111,7 @@ A thinking strategy for recursive solutions is to analyze as if we were in the m
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/08.png" alt="" />
-  <figcaption><code>opt[4][100]</code> set respectively an upper bound and lower bound for <code>opt[4][i₁]</code> and <code>opt[4][i₂]</code> for 0 ≤ i₁ ≤ 100 ≤ i₂ ≤&nbsp;n.</figcaption>
+  <figcaption><code>opt[4][100]</code> set respectively an upper bound and lower bound for <code>opt[4][i₁]</code> and <code>opt[4][i₂]</code> for $0 \le i_1 \le 100 \le i_2 \le n$.</figcaption>
 </figure>
 
 -   Now we will have to calculate `dp[4][i₁]` for $i_1 \in [0,99]$ and $i_2 \in [101,199]$. We can do it recursively (this has the smell of D&C!). Notice that the values across which we have to iterate $j$ for calculating `dp[4][i]` are split by `opt[4][100]`. This definitely has the smell of D&C!
@@ -183,7 +183,7 @@ Combining (1) and (2), we demonstrated that the entire recursion tree of `comput
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/09.gif" alt="" />
-  <figcaption>Graphically, the compute recursion subtree looks very similar to the merge-sort algorithm. If we set cn = [0,N] in each call, [L, R] is divided by a factor of 2. The recursion tree's height is lg n. The difference with the merge-sort is that the amount of work per function is not [L, R]; it's [optL, optR]. But anyway, as at a certain height, the [optL, optR] intervals partitioned the whole interval [0, N], then the amount of work performed by the calls at a certain height sums up cn. So, same as merge-sort, we have cn.lg n in&nbsp;total.</figcaption>
+  <figcaption>Graphically, the compute recursion subtree looks very similar to the merge-sort algorithm. If we set $cn = [0,N]$ in each call, $[L, R]$ is divided by a factor of 2. The recursion tree's height is $\lg n$. The difference with the merge-sort is that the amount of work per function is not $[L, R]$; it's $[\mathit{optL}, \mathit{optR}]$. But anyway, as at a certain height, the $[\mathit{optL}, \mathit{optR}]$ intervals partitioned the whole interval $[0, N]$, then the amount of work performed by the calls at a certain height sums up $cn$. So, same as merge-sort, we have $cn \lg n$ in total.</figcaption>
 </figure>
 
 ### General case
@@ -220,7 +220,7 @@ By renaming the variables in the "D&C trick criteria," we get the following:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/12.png" alt="" />
-  <figcaption>"D&amp;C criteria" that we saw previously if we rename k, i by i, j respectively.</figcaption>
+  <figcaption>"D&amp;C criteria" that we saw previously if we rename $k, i$ by $i, j$ respectively.</figcaption>
 </figure>
 
 Let's remember "Knuth trick criteria":

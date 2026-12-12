@@ -33,7 +33,7 @@ Motivational problem: _Having $N$ different integers $V_i$ with their frequencie
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-13aaa7b9a130/01.png" alt="" />
-  <figcaption>Lᵢ is the height of each node: the distance to the root plus&nbsp;one.</figcaption>
+  <figcaption>$L_i$ is the height of each node: the distance to the root plus&nbsp;one.</figcaption>
 </figure>
 
 For example, if $V_i = [2, 1, 3]$ and the respective $F_i = [1, 100, 1]$ the answer is 105. The best solution will use 1 as the root, even when the resulting trees are imbalanced because it has a huge frequency compared with the others.
@@ -46,14 +46,14 @@ The first step then is to choose which node will be the root. Notice that once w
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-13aaa7b9a130/03.png" alt="" />
-  <figcaption>We note sum(i,j) the sum of the <em>Fᵢ in the subrange [i,j). It can be calculated in O(1) with a pre-processing of&nbsp;O(N).</em></figcaption>
+  <figcaption>We note $\mathit{sum}(i,j)$ the sum of the $F_i$ in the subrange $[i,j)$. It can be calculated in $O(1)$ with a pre-processing of $O(N)$.</figcaption>
 </figure>
 
 We can notice that the successive recursive calls can be computed by following the same logic of iterating through all the possible choices of the root, recursively calculating the cost of the left and right tree costs, using them to calculate the cost of the optimal subtree that use the chosen root and minimizing the cost for all the choices of the root. Essentially:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-13aaa7b9a130/04.png" alt="" />
-  <figcaption>Notice that the invariant of the recursion is that we always calculate an optimal subtree for a range of the original (sorted by <em>Vᵢ</em>) array. A subrange of <em>Vₖ </em>with <em>i ≤ k &lt; j</em> can be represented by the endpoints <em>(i,j)</em>.</figcaption>
+  <figcaption>Notice that the invariant of the recursion is that we always calculate an optimal subtree for a range of the original (sorted by $V_i$) array. A subrange of $V_k$ with $i \le k \lt j$ can be represented by the endpoints $(i,j)$.</figcaption>
 </figure>
 
 As we explained in the [DP Part I](/blog/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/) the total complexity is the product of the number of states and the complexity of the function (assuming the recursive calls are already calculated). Here we have $O(N^2)$ states and $f$ does a loop of $O(N)$. So the total complexity of the DP is $O(N^3)$.

@@ -29,7 +29,7 @@ Typically, each step consists of a linear transformation (for transforming $\mat
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/03.png" alt="" />
-  <figcaption>g(x) popularly is the function max(x,0) named&nbsp;ReLU</figcaption>
+  <figcaption>$g(x)$ popularly is the function $\max(x,0)$ named ReLU</figcaption>
 </figure>
 
 The entries of $W_t$ and $b_t$ are _parameters_: they start in a random value, and we change them to improve the prediction by an optimization algorithm. Generally, we call $\theta$ to the set of all the parameters $\theta = \{ W_t, b_t \mid t \}$
@@ -46,7 +46,7 @@ Optimizing the models is finding values of the parameters ($W$, $b$ matrices we'
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/04.png" alt="" />
-  <figcaption>Notice that yᵢ is 1 or 0 (same for (1-yᵢ)). So multiplying for yᵢ and (1-yᵢ) just acts like an "if" statement.</figcaption>
+  <figcaption>Notice that $y_i$ is 1 or 0 (same for $(1-y_i)$). So multiplying for $y_i$ and $(1-y_i)$ just acts like an "if" statement.</figcaption>
 </figure>
 
 Why not optimize the "error rate" directly? First, it's **not a continuous function**, and the method we will use requires it. If you thoughtfully see _Binary Cross Entropy_, it's a kind of "continuous error rate" (that considers the probability instead of the prediction). However, considering the _log_, which we intuitively want because of the difference between 0.1 error rate and 0.01, it's relatively the same as 0.01 and 0.001 (10x less error). I struggled to fully understand a more formal explanation (based on max likelihood estimators) until I read [this book](https://www.inference.org.uk/itprnn/book.pdf) and [did this course](https://www.youtube.com/watch?v=BCiZc0n6COY&ab_channel=JakobFoerster) about **information theory,** which I 100% recommend. Still, **knowing Information Theory is unnecessary in understanding deep learning.**
@@ -84,26 +84,26 @@ This can be cumbersome, but it's mechanical; we have a set of rules of how to ca
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/07.png" alt="" />
-  <figcaption>If the formula we have is a product of sub-formulas, we can apply the "Product Rule" (like f(x) = sin(x).log(x))</figcaption>
+  <figcaption>If the formula we have is a product of sub-formulas, we can apply the "Product Rule" (like $f(x) = \sin(x) \cdot \log(x)$)</figcaption>
 </figure>
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/08.png" alt="" />
-  <figcaption>If the formula we have is a composition of function we can apply the "Chain Rule" (like f(x) = sin(log(x))).</figcaption>
+  <figcaption>If the formula we have is a composition of function we can apply the "Chain Rule" (like $f(x) = \sin(\log(x))$).</figcaption>
 </figure>
 
 Let's forget we have a neural network. Let's think we have a formula whose input variables are $a$,$b$,$c$ and which output is $l$:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/09.png" alt="" />
-  <figcaption>We could have written = ((a+b).max(b,c))², but we decided to name the intermediate results to refer to them&nbsp;later.</figcaption>
+  <figcaption>We could have written $l = ((a+b) \cdot \max(b,c))^2$, but we decided to name the intermediate results to refer to them&nbsp;later.</figcaption>
 </figure>
 
 Our final goal is to calculate the gradient of the output $l$ with respect to their inputs $a, b, c$:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/10.png" alt="" />
-  <figcaption>The three derivatives that consist our gradient&nbsp;▽l</figcaption>
+  <figcaption>The three derivatives that consist our gradient $\nabla l$</figcaption>
 </figure>
 
 Let's focus on the first derivative; by the chain rule, we have:
@@ -121,7 +121,7 @@ The other factor is the derivative of $p$ with respect to $a$. Notice the proble
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/13.png" alt="" />
-  <figcaption>Nodes represent variables of the given formula, and there is an arrow x→y if for calculating y, we need the value of x (y "depends on" x, or in other words, x "is necessary for"&nbsp;y).</figcaption>
+  <figcaption>Nodes represent variables of the given formula, and there is an arrow $x \to y$ if for calculating $y$, we need the value of $x$ ($y$ "depends on" $x$, or in other words, $x$ "is necessary for" $y$).</figcaption>
 </figure>
 
 We can apply successively an analogous reasoning to calculate what we want:
@@ -155,7 +155,7 @@ Neural networks are essentially formulas but more complex. For instance, let's t
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/17.png" alt="" />
-  <figcaption>Each input sample consists of 5 numbers: x₁ to x₅, so the input is a ℝ⁵ vector. As we said, the hidden layer is a ℝ⁶ vector h, which is obtained as a linear transformation plus a non-linear applied on each coordinate, so we have h = ReLU(x.W + b). W and b contain parameters that are initially random and then optimized for the predictions that fit the sample&nbsp;data.</figcaption>
+  <figcaption>Each input sample consists of 5 numbers: $x_1$ to $x_5$, so the input is a $\mathbb{R}^5$ vector. As we said, the hidden layer is a $\mathbb{R}^6$ vector $h$, which is obtained as a linear transformation plus a non-linear applied on each coordinate, so we have $h = \text{ReLU}(x W + b)$. $W$ and $b$ contain parameters that are initially random and then optimized for the predictions that fit the sample&nbsp;data.</figcaption>
 </figure>
 
 The last diagram represents the inputs, outputs, and intermediate results (we call them _activations_). However, the outcome depends not only on the input data but also on the parameters. Where are the parameters represented? The parameters at $W$ indicate how $x$ are combined for each $h$. Each matrix entry $W_{ij}$ is the weighting of $x_i$ in the equation of $h_j$. $b$ is not represented explicitly, but for each $h_j$, a $b_j$ exists that will be added to the linear combination of $x$ (before applying ReLU).
@@ -168,7 +168,7 @@ Probably a more fair representation of all the numbers (inputs **and parameters*
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/18.jpeg" alt="" />
-  <figcaption>This network has two inputs x1 x2 and a hidden layer with size 1—notice also that for computing the loss, the labels y are involved. In red, are all the numbers that are part of the sample training data (what we can't change). In green are all the parameters. We need to calculate the derivative of the output concerning green nodes. The image was taken from <a href="https://medium.com/machine-learning-and-math/deep-learning-and-chain-rule-of-calculus-80896a1e91f9">this other post, </a>which is great because it also includes Pytorch code with the&nbsp;example.</figcaption>
+  <figcaption>This network has two inputs $x_1, x_2$ and a hidden layer with size 1—notice also that for computing the loss, the labels $y$ are involved. In red, are all the numbers that are part of the sample training data (what we can't change). In green are all the parameters. We need to calculate the derivative of the output concerning green nodes. The image was taken from <a href="https://medium.com/machine-learning-and-math/deep-learning-and-chain-rule-of-calculus-80896a1e91f9">this other post, </a>which is great because it also includes Pytorch code with the&nbsp;example.</figcaption>
 </figure>
 
 ### 6\. Popular errors of understanding
@@ -205,7 +205,7 @@ Now, calculating the derivative of $l$ with respect to $b$ is not as easy becaus
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/24.png" alt="" />
-  <figcaption>For applying this, it must be h(x) = f(g(x)). But int this case we have l(b) = p(m(b),&nbsp;n(b)).</figcaption>
+  <figcaption>For applying this, it must be $h(x) = f(g(x))$. But int this case we have $l(b) = p(m(b), n(b))$.</figcaption>
 </figure>
 
 How do we calculate the derivative of $l(b) = p(m(b), n(b))$?
@@ -214,7 +214,7 @@ For that, we need to use the multivariate chain rule:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/25.png" alt="" />
-  <figcaption>Dᵢ f is the derivative of f with respect to&nbsp;gᵢ.</figcaption>
+  <figcaption>$D_i f$ is the derivative of $f$ with respect to $g_i$.</figcaption>
 </figure>
 
 So, in the case of the formula that we presented at the beginning of the section, we have:
@@ -251,7 +251,7 @@ From my perspective, the univariate chain rule is intuitive: to obtain the chang
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/28.png" alt="" />
-  <figcaption>The chain ratio between x and y is obtained by multiplying the chain ratios between x and y and between u and&nbsp;y.</figcaption>
+  <figcaption>The chain ratio between $x$ and $y$ is obtained by multiplying the chain ratios between $x$ and $y$ and between $u$ and $y$.</figcaption>
 </figure>
 
 However, the multivariate version is not trivial for me. It’s not intuitive that you “add” the gradients independently (without considering some interaction between them). If you look at the demonstration, it’s clear why it’s like that, though (that’s why **I think demonstrations are fantastic**, as we gain intuition). You can read the deeper explanation of the multivariate chain rule in [this book](https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/multivariable-calculus.html) (which is the best Deep Learning book at the moment I wrote the article, in my opinion).

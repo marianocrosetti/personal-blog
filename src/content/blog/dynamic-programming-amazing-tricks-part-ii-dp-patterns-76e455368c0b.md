@@ -29,7 +29,7 @@ Motivational problem: _Given an even length string $X$ formed by the characters 
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b/01.png" alt="" />
-  <figcaption>The inductive definition of a “good parenthesized” string T, assuming S, <em>S₁, and S₂ are “</em>good parenthesized”.</figcaption>
+  <figcaption>The inductive definition of a “good parenthesized” string $T$, assuming $S$, $S_1$, and $S_2$ are “good parenthesized”.</figcaption>
 </figure>
 
 Observe that the inductive definition suggests a recursive implementation of transforming the input string $X$ to a good “parenthesized string” $T$:
@@ -91,7 +91,7 @@ We can calculate the solution for every subset $S$ of the $2N$ students:
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b/03.png" alt="" />
-  <figcaption><em>S ⊆ {1,2&nbsp;..&nbsp;2N}.</em></figcaption>
+  <figcaption>$S \subseteq \{1, 2, \ldots, 2N\}$.</figcaption>
 </figure>
 
 The number of states of this recursion is small: $2^{16} = 65536$ (s[ee the cardinality of the set of subsets](https://www.mathsisfun.com/sets/power-set.html)). We can apply memorization!
@@ -263,7 +263,7 @@ Example: if we have a $3 \times 4$ chocolate and 4 friends that want respectivel
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b/06.png" alt="" />
-  <figcaption>The first split consist on splitting the 3x4 chocolate by column in two pieces of 3x3 and 3x1. The second split takes the 3x3 piece and split it by row in two pieces of 2x3 and 1x3. The third split takes the 1x3 piece and split it by column in pieces of 1x2 and 1x1. Finally, we got 4 pieces: 3x1, 2x3, 1x2 and 1x1 of respectively sizes 3, 6, 2, and 1 as required.</figcaption>
+  <figcaption>The first split consist on splitting the $3 \times 4$ chocolate by column in two pieces of $3 \times 3$ and $3 \times 1$. The second split takes the $3 \times 3$ piece and split it by row in two pieces of $2 \times 3$ and $1 \times 3$. The third split takes the $1 \times 3$ piece and split it by column in pieces of $1 \times 2$ and $1 \times 1$. Finally, we got 4 pieces: $3 \times 1$, $2 \times 3$, $1 \times 2$ and $1 \times 1$ of respectively sizes 3, 6, 2, and 1 as required.</figcaption>
 </figure>
 
 Another example: if we have a $2 \times 3$ chocolate and only 2 friends that want respectively pieces of 5 and 1 the answer is that is not possible: we only can make 1 split (as we will always have $N-1$ splits), and it’s impossible to obtain rectangle from size 1 as the height and width are both greater.
