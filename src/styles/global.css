@@ -197,6 +197,11 @@ img {
 	display: block;
 	margin: 0 auto;
 }
+.prose figure pre {
+	text-align: left; /* code blocks with a caption live in a <figure> */
+	margin-bottom: 0;
+}
+
 .prose figcaption {
 	margin-top: 10px;
 	font-family: var(--font-sans);

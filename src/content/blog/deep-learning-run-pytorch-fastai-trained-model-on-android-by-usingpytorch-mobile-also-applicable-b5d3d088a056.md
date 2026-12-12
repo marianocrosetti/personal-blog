@@ -86,6 +86,8 @@ When `Learner.predict` we do: Preprocessing → `Learn.model` → Activation
 
 We must add the Softmax activation when saving the model to export. After it, we can follow the same steps that [HelloWorld Pytroch Mobile](https://pytorch.org/mobile/android/) for trace and saving the model.
 
+<figure>
+
 ```python
 import torch
 import torchvision
@@ -99,6 +101,9 @@ traced_script_module = torch.jit.trace(final_model, example)
 traced_script_module_optimized = optimize_for_mobile(traced_script_module)
 traced_script_module_optimized._save_for_lite_interpreter("./model_saved.ptl")
 ```
+
+<figcaption>In the notebook it is explained with more detail why we add Softmax. Don’t skip reading it unless you understand why I’m adding Softmax. It will improve your pytorch and Deep Learning insight.</figcaption>
+</figure>
 
 In the notebook we also dive in how to show the preprocessing pipeline and be sure we can mimic natively on the device (where we don’t have DataLoaders nor other FastAI things):
 
@@ -114,6 +119,8 @@ The main file in Android project is on `MainActivity.java`. The code is very com
 
 The inference (module.forward) could be slow. In a real world application should not be done in the main thread or it will block the app.
 
+<figure>
+
 ```java
 // Code below is for checking that load + tensor convert to float + normalization is the same here and in Android
 Bitmap assetImage = BitmapFactory.decodeFile(assetFilePath(this, "cat1.jpg"));
@@ -122,6 +129,9 @@ final Tensor tensor = TensorImageUtils.bitmapToFloat32Tensor(assetImage,
 System.out.println("inputTensor[100,200,0] = " + tensor.getDataAsFloatArray()[0+100*3+200*3*720]);
 System.out.println("inputTensor[44,123,2] = " + tensor.getDataAsFloatArray()[2+44*3+123*3*720]);
 ```
+
+<figcaption>For people as mistrustful as me, I left a code (in the last part of the notebook + in <code>onCreate</code> function before model loading) for checking that image loading is doing the same in Android than in python.</figcaption>
+</figure>
 
 ```python
 import torchvision

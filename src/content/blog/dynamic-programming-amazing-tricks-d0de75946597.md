@@ -143,6 +143,8 @@ for(int k = 1 ; k<K ; k++) {
 
 The code:
 
+<figure>
+
 ```cpp
 // It's a conceptual code, I did not test it in a problem. Use it by your own risk
 
@@ -167,6 +169,9 @@ void compute(int L, int R, int optL, int optR){
     dp(mid, R, current_opt_pos, optR);
 }
 ```
+
+<figcaption>WARNING: this is a conceptual code, I did not test it in a problem. Use it by your own risk 😂</figcaption>
+</figure>
 
 This is $O(K N \log N)$ … what? Why?  
 Because `compute(k, 0, N, 0, N)` is $O(N \log N)$:

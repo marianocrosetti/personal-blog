@@ -71,6 +71,8 @@ If we think the problem “let’s calculate the min cost path from a cell $(x,y
 
 The general case $f(i,j)$ does two function calls! This might be exponential! But notice that the possible argument values are just $N \times M$ states. We can apply the same trick we did with Fibonacci and “remember” the calculated values:
 
+<figure>
+
 ```cpp
 int tab[1010][1010], M, N, dp[1010][1010];
 int f(int i, int j)
@@ -87,6 +89,9 @@ int f(int i, int j)
     memset(dp,-1,sizeof(dp));
     cout << f(0,0) << endl;
 ```
+
+<figcaption>The <code>memset</code> instruction allows us to easily initialize a chunk of memory with -1 but we could use a <code>for</code> loop.</figcaption>
+</figure>
 
 If you don’t like recursion you can calculate $f(i,j)$ in a (2-dimensional) array iteratively:
 

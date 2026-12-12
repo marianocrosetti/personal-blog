@@ -40,6 +40,8 @@ Observe that the inductive definition suggests a recursive implementation of tra
 
 Our implementation represents every substring as a pair of indices $a$, $b$ representing the string $X[a,b)$ (from character $X[a]$ to $X[b-1]$):
 
+<figure>
+
 ```cpp
 int f(int a, int b) {
     int &r = dp[a][b];
@@ -54,6 +56,9 @@ int f(int a, int b) {
 }
 ```
 
+<figcaption>Usually working with $[a,b)$ (closed-open interval convention) lead to tidier implementations.</figcaption>
+</figure>
+
 Notice that every time, we are calling the recursive function in a substring of the input $X$. And we only have $O(N^2)$ substrings! From [Part I](/blog/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/), we know that if we have a recursive function we can pass it to a “Top-Down” DP implementation by memorization of the states and obtaining the complexity:
 
 ![](/images/dynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b/02.png)
@@ -61,6 +66,8 @@ Notice that every time, we are calling the recursive function in a substring of 
 This gives us a resultant complexity of $O(N^3)$.
 
 Also, as we‘ve seen in [Part I](/blog/dynamic-programming-amazing-tricks-part-i-dp-strategies-d4afb3d8e099/), we can translate our “Top-Down” implementation to “Bottom-Up” if we do a calculation in a group of nested for loops that visit all the states respecting the dependency order of the calculations:
+
+<figure>
 
 ```cpp
 for (int diff = 0 ; diff < N ; diff++) {
@@ -78,6 +85,9 @@ for (int diff = 0 ; diff < N ; diff++) {
     }
 }
 ```
+
+<figcaption><code>diff = b - a</code> is the length of the interval we are calculating.</figcaption>
+</figure>
 
 In this case, every state call recursively other states that are always _shorter_ (in length). To ensure that we already have the shorter results already calculated, we iterate in the outermost loop through the length of the state. In that way, we calculate the solutions for every subrange in _increasing_ order of length.
 
@@ -98,6 +108,8 @@ The number of states of this recursion is small: $2^{16} = 65536$ (s[ee the card
 
 The implementation trick is to use an integer $\mathit{msk}$ to represent a subset $S$: the element $i$ belongs to $S$ ($i \in S$) iff the $i$-th bit of $\mathit{msk}$ is 1 (read [here](https://www.mathsisfun.com/sets/power-set.html) more about the bijection between binary numbers and elements of the power set):
 
+<figure>
+
 ```cpp
 double f(int msk) {
     double &r = dp[msk];
@@ -114,6 +126,9 @@ double f(int msk) {
 forn(i,(1<<n)) dp[i]=-1;
 double ans = f((1<<n)-1);
 ```
+
+<figcaption>We use <code>(mks&gt;&gt;i)&amp;1</code> to check if the $i$-th bit is on. Also, we use <code>msk ^ (1&lt;&lt;p)</code> to flip (turn off) the $p$-th bit.</figcaption>
+</figure>
 
 Also, notice that in our implementation we are matching the element $p$ with $i$. We don’t need to do two nested iterations (that would be $O(N^2)$). The key idea is that for any element $p$, eventually, we will need to match it, so we can take an arbitrary $p$ and then iterate only over possibles $i$.
 
@@ -146,6 +161,8 @@ We can formulate the construction of $Y$ as a recursive function that has the fo
 
 **Note:** The first and the last items are typical of any “DP on Digits” problem. The second one is particular to this problem: it’s the necessary information to satisfy the particular constraint over the digits.
 
+<figure>
+
 ```cpp
 int f(int p, int u, int b) {
     int &r = dp[p][u][b]; if (r!=-1) return r;
@@ -176,6 +193,9 @@ int f(int p, int u, int b) {
     return r;
 }
 ```
+
+<figcaption>The code of the recursive implementation of the construction of $Y$ with DP memorization already applied.</figcaption>
+</figure>
 
 The possible values for the state **$b$** are:
 
@@ -278,11 +298,16 @@ Notice that:
 
 So finally, the complexity is $O(w \times 3^N)$
 
+<figure>
+
 ```cpp
 for(int subset=set; subset; subset=(subset-1) & set) {
     print subset
 }
 ```
+
+<figcaption>Code for iterating only the subsets of “<code>set</code>” bitmask. The complexity of executing this code for each of $2^N$ masks is $3^N$. Be careful if you need to consider the empty subset as this “<code>for</code>” loop breaks when “<code>subset</code>” is empty.</figcaption>
+</figure>
 
 **Homework:** [https://onlinejudge.org/index.php?option=onlinejudge&Itemid=8&page=show\_problem&problem=3540](https://onlinejudge.org/index.php?option=onlinejudge&Itemid=8&page=show_problem&problem=3540)
 

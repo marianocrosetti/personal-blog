@@ -128,6 +128,8 @@ Always we get a DP on the range with minimization (or maximization) in $O(N^3)$ 
 
 Implementing it is an easy and tiny modification to the DP.
 
+<figure>
+
 ```cpp
 int solve() {
     int N;
@@ -164,7 +166,12 @@ int solve() {
 }
 ```
 
+<figcaption>Based on the code of <a href="https://cp-algorithms.com/dynamic_programming/knuth-optimization.html#generic-implementation">CP Algorithm</a>, but respecting the bottom-up form of ranges DP defined in <a href="/blog/dynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b/">Part II</a>.</figcaption>
+</figure>
+
 If we want, we can easily implement Knuth Optimization also for a Top-Down range DP:
+
+<figure>
 
 ```cpp
 int dp[N][N], K[N][N];
@@ -193,6 +200,9 @@ int f(int i, int j) {
     return r;
 }
 ```
+
+<figcaption>The only things we added to the classical range DP are the bounds to the <code>for</code> loop and the previous dummy calls (lines 12–14).</figcaption>
+</figure>
 
 ### **Homework**
 
