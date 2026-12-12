@@ -51,8 +51,8 @@ const engagement = Object.fromEntries(
 										<p class="excerpt">{post.data.description}</p>
 										<p class="muted small stats">
 											<span>{readingTime(post)} min read</span>
-											{claps > 0 && <span>👏 {claps}</span>}
-											{comments > 0 && <span>💬 {comments}</span>}
+											<span>👏 {claps}</span>
+											<span>💬 {comments}</span>
 										</p>
 									</div>
 									{thumb && <img class="thumb" src={thumb} alt="" loading="lazy" />}
