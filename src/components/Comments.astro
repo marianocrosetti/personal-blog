@@ -2,9 +2,10 @@
 // Comments powered by giscus (https://giscus.app): each post maps to a GitHub
 // Discussion in marianocrosetti/personal-blog (category "Announcements"),
 // matched by the page pathname. Commenters sign in with GitHub.
+// It emits the discussion metadata, which EngagementBar.astro shows at the top.
 ---
 
-<section class="comments">
+<section class="comments" id="comments">
 	<script
 		is:inline
 		src="https://giscus.app/client.js"
@@ -15,11 +16,10 @@
 		data-mapping="pathname"
 		data-strict="1"
 		data-reactions-enabled="1"
-		data-emit-metadata="0"
+		data-emit-metadata="1"
 		data-input-position="top"
 		data-theme="preferred_color_scheme"
 		data-lang="en"
-		data-loading="lazy"
 		crossorigin="anonymous"
 		async></script>
 </section>
