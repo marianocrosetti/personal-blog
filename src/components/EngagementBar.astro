@@ -1,27 +1,17 @@
 ---
-// Medium-like bar under the post date: reactions and comment counts from giscus.
+// Medium-like bar under the post date: reactions (shown as a clap 👏, all types
+// added up) and comment counts from giscus.
 // giscus (Comments.astro, data-emit-metadata="1") posts the discussion metadata
 // to this window; we read the counts from it. Clicking jumps to the comments.
 // Before giscus answers, or while the post has no discussion yet, it shows 0.
 ---
 
 <a href="#comments" class="engage" aria-label="Reactions and comments">
-	<span class="reactions" data-reactions>👍 <span data-count>0</span></span>
+	<span class="reactions">👏 <span data-reactions>0</span></span>
 	<span class="comments-count">💬 <span data-comments>0</span></span>
 </a>
 
 <script>
-	const EMOJI: Record<string, string> = {
-		THUMBS_UP: '👍',
-		HEART: '❤️',
-		HOORAY: '🎉',
-		ROCKET: '🚀',
-		LAUGH: '😄',
-		EYES: '👀',
-		CONFUSED: '😕',
-		THUMBS_DOWN: '👎',
-	};
-
 	window.addEventListener('message', (event) => {
 		if (event.origin !== 'https://giscus.app') return;
 		const discussion = event.data?.giscus?.discussion;
@@ -30,13 +20,8 @@
 		const comments = (discussion.totalCommentCount ?? 0) + (discussion.totalReplyCount ?? 0);
 		document.querySelectorAll('[data-comments]').forEach((el) => (el.textContent = String(comments)));
 
-		// One "emoji count" per reaction used; 👍 0 if there are none.
-		const used = Object.entries(discussion.reactions ?? {})
-			.filter(([, r]: [string, any]) => r?.count > 0)
-			.map(([key, r]: [string, any]) => `${EMOJI[key] ?? key} ${r.count}`);
-		document.querySelectorAll('[data-reactions]').forEach((el) => {
-			el.textContent = used.length ? used.join('  ') : `👍 ${discussion.reactionCount ?? 0}`;
-		});
+		const reactions = discussion.reactionCount ?? 0;
+		document.querySelectorAll('[data-reactions]').forEach((el) => (el.textContent = String(reactions)));
 	});
 </script>
 
