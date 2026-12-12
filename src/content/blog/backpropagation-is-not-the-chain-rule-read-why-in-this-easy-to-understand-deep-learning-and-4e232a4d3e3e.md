@@ -117,7 +117,7 @@ Now, we have a formula where one of the factors we know:
 
 ![](/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/12.png)
 
-The other factor is the derivative of $p$ with respect to _a._ Notice the problem is similar to the one we had initially (which was the derivative of $l$ with respect to $a$). But now, $p$ is a variable that is "closer" to an in the dependency graph:
+The other factor is the derivative of $p$ with respect to $a$. Notice the problem is similar to the one we had initially (which was the derivative of $l$ with respect to $a$). But now, $p$ is a variable that is "closer" to an in the dependency graph:
 
 <figure>
   <img src="/images/backpropagation-is-not-the-chain-rule-read-why-in-this-easy-to-understand-deep-learning-and-4e232a4d3e3e/13.png" alt="" />

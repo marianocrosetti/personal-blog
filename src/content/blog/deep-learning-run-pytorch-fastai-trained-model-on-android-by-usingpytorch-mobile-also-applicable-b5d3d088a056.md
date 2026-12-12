@@ -82,7 +82,7 @@ learn.fine_tune(1)
 
 -   **Don’t forget any piece of the pipeline:** on the mobile we will have a picture and we wonder about the prediction (probabilities of cat vs dog).
 
-When _Learner.predict_ we do: Preprocessing → Learn.model → Activation
+When `Learner.predict` we do: Preprocessing → `Learn.model` → Activation
 
 We must add the Softmax activation when saving the model to export. After it, we can follow the same steps that [HelloWorld Pytroch Mobile](https://pytorch.org/mobile/android/) for trace and saving the model.
 
@@ -106,11 +106,11 @@ Preprocessing = `dls.after_item` → `dls.before_batch` → `dls.after_batch`
 
 ### Integrating on Android App
 
-The main file in Android project is on _MainActivity.java_. The code is very commented and easy to understand.
+The main file in Android project is on `MainActivity.java`. The code is very commented and easy to understand.
 
--   _onCreate_ function inits everything. Also it’s the place where we load `my_model.pt` (stored in the assets folder).
--   The button triggers the function _addFileOnClick_ (the assosciation is made on the _activity\_main.xml_ file). There we call the gallery and _onActivityResult_ is where we take the image choosed by the user, call _showPredictionCatOrDog_ and show it result.
--   _showPredictionCatOrDog_ is the function where (the very simple) magick occurs: loads the image as tensor, normalizes it with imagenet stats, runs the model on it and calcs the predicted class (with the maximum probability).
+-   `onCreate` function inits everything. Also it’s the place where we load `my_model.pt` (stored in the assets folder).
+-   The button triggers the function `addFileOnClick` (the assosciation is made on the `activity_main.xml` file). There we call the gallery and `onActivityResult` is where we take the image choosed by the user, call `showPredictionCatOrDog` and show it result.
+-   `showPredictionCatOrDog` is the function where (the very simple) magick occurs: loads the image as tensor, normalizes it with imagenet stats, runs the model on it and calcs the predicted class (with the maximum probability).
 
 The inference (module.forward) could be slow. In a real world application should not be done in the main thread or it will block the app.
 
@@ -136,7 +136,7 @@ t[0,200,100], t[2,123,44]
 
 ### Validation on cellphone
 
-I’m very mistrustful person as I said, so I decided to include a piece of code for validating the dataset on the cellphone. That’s why I included all the dataset on the asset folder. Feel free to change RUN\_VALIDATION to true to see the accuracy on some of the dataset images (I limit the percentage of images used by using RUN\_VALIDATION\_PCT). This validation on cellphone is not conceptually valid as some of this images were used for training (a conceptually good implementation would use the validation images used by the valid DataLoader only).
+I’m very mistrustful person as I said, so I decided to include a piece of code for validating the dataset on the cellphone. That’s why I included all the dataset on the asset folder. Feel free to change `RUN_VALIDATION` to `true` to see the accuracy on some of the dataset images (I limit the percentage of images used by using `RUN_VALIDATION_PCT`). This validation on cellphone is not conceptually valid as some of this images were used for training (a conceptually good implementation would use the validation images used by the valid DataLoader only).
 
 ## Final comment
 
