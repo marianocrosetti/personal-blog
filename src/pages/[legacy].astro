@@ -1,0 +1,26 @@
+---
+// Old Medium URLs (blog.marianocrosetti.com/<slug>) redirect to the post in this blog
+// (/blog/<slug>/). The slugs were kept on purpose, so links shared over the years still work.
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	return posts.map((post) => ({ params: { legacy: post.id } }));
+}
+
+const target = `/blog/${Astro.params.legacy}/`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Redirecting…</title>
+		<link rel="canonical" href={new URL(target, Astro.site)} />
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content={`0; url=${target}`} />
+	</head>
+	<body>
+		<a href={target}>This post moved here.</a>
+	</body>
+</html>

@@ -1,6 +1,6 @@
 # personal-blog
 
-Blog de Mariano Crosetti — futuro reemplazo de Medium en `blog.marianocrosetti.com`.
+Blog de Mariano Crosetti en `blog.marianocrosetti.com` (reemplazó a Medium).
 
 Construido con [Astro](https://astro.build) (template oficial de blog). Los 10 posts fueron migrados desde Medium (`mcrosetti.medium.com`), conservando:
 
@@ -35,7 +35,8 @@ La miniatura puede ser una imagen que no aparece en el post (por ejemplo, un rec
 Cada push a `main` deploya a GitHub Pages vía `.github/workflows/deploy.yml` (withastro/action, Node 22).
 
 - Repo: https://github.com/marianocrosetti/personal-blog
-- Dominio custom en Pages: `new.blog.marianocrosetti.com` (CNAME en Hostinger → `marianocrosetti.github.io`). `blog.marianocrosetti.com` sigue apuntando a Medium hasta que se haga el switch: ahí cambiar `site` en `astro.config.mjs`, el dominio en Settings → Pages, y el DNS de `blog`.
+- Dominio: `blog.marianocrosetti.com` (CNAME en Hostinger → `marianocrosetti.github.io`; dominio custom en Settings → Pages). Antes ahí estaba Medium.
+- URLs viejas de Medium (`blog.marianocrosetti.com/<slug>`) redirigen a `/blog/<slug>/` (`src/pages/[legacy].astro`).
 
 ## Herramientas de migración
 

@@ -8,7 +8,7 @@ tags: ["dynamic-programming", "divide-and-conquer", "competitive-programming", "
 ---
 This is the second article of Part III. In this part, I will present some popular DP optimizations. I will explain them with a problem example as they are hard-to-understand topics. And give an intuition to recognize scenarios where they might be applicable.
 
-Part III will consist of three sub-articles: [(a) Knuth optimization](https://blog.marianocrosetti.com/dynamic-programming-amazing-tricks-13aaa7b9a130), **(b) D&C optimization (this one),** and (c) Knapsack on trees.
+Part III will consist of three sub-articles: [(a) Knuth optimization](/blog/dynamic-programming-amazing-tricks-13aaa7b9a130/), **(b) D&C optimization (this one),** and (c) Knapsack on trees.
 
 ### Motivation
 
@@ -232,7 +232,7 @@ Let's remember "Knuth trick criteria":
 
 <figure>
   <img src="/images/dynamic-programming-amazing-tricks-d0de75946597/13.jpeg" alt="" />
-  <figcaption>“Knuth trick criteria” from the <a href="https://blog.marianocrosetti.com/dynamic-programming-amazing-tricks-13aaa7b9a130">previous blog&nbsp;entry.</a></figcaption>
+  <figcaption>“Knuth trick criteria” from the <a href="/blog/dynamic-programming-amazing-tricks-13aaa7b9a130/">previous blog&nbsp;entry.</a></figcaption>
 </figure>
 
 Notice that if we have a formula that satisfies "Knuth trick criteria," it will satisfy "D&C trick criteria" (**Knuth applies $\to$ D&C applies**!). D&C is a more powerful tool (it applies to more cases), but Knuth optimization reduces the complexity by a factor of $N$, while D&C reduces it by a factor of $N / \log (N)$.

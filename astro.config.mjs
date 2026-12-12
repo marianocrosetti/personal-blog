@@ -10,8 +10,12 @@ import rehypeFigcaptionMath from './src/lib/rehype-figcaption-math.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://new.blog.marianocrosetti.com',
-	integrations: [mdx(), sitemap()],
+	site: 'https://blog.marianocrosetti.com',
+	integrations: [
+		mdx(),
+		// Leave the redirect pages (old Medium URLs, /about, /blog) out of the sitemap.
+		sitemap({ filter: (page) => new URL(page).pathname === '/' || /^\/blog\/.+/.test(new URL(page).pathname) }),
+	],
 	markdown: {
 		remarkPlugins: [remarkMath],
 		// rehype-raw parses the hand-written <figure> HTML so captions can hold $...$ math too.
