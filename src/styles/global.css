@@ -182,6 +182,12 @@ img {
 	text-align: left;
 }
 
+/* Plain Markdown images (![](...)): centered, like the figures below */
+.prose p > img {
+	display: block;
+	margin: 0 auto;
+}
+
 /* Figures migrated from Medium: centered image with caption */
 .prose figure {
 	margin: 2.2em 0;
