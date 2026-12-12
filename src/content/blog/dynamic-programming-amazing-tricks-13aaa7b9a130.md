@@ -3,6 +3,7 @@ title: "Dynamic Programming amazing tricks! — Part III.a — All you need abou
 description: "In Part III, I will present some popular DP optimizations. I will explain them with a story as they are hard-to-understand topics. And give an intuition to…"
 pubDate: "2022-12-12T13:30:38.000Z"
 thumbnail: "/images/dynamic-programming-amazing-tricks-13aaa7b9a130/07.png"
+mediumClaps: 2
 updatedDate: "2024-10-20T21:51:40.846Z"
 tags: ["algorithms", "competitive-programming", "interview-questions", "dynamic-programming", "data-structures"]
 ---

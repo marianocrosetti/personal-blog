@@ -12,7 +12,7 @@ import 'katex/dist/katex.min.css';
 
 type Props = CollectionEntry<'blog'>['data'] & { minutes: number; headings?: MarkdownHeading[] };
 
-const { title, description, pubDate, minutes, headings = [] } = Astro.props;
+const { title, description, pubDate, minutes, headings = [], mediumClaps = 0 } = Astro.props;
 ---
 
 <html lang="en">
@@ -36,7 +36,7 @@ const { title, description, pubDate, minutes, headings = [] } = Astro.props;
 			<article>
 				<h1>{title}</h1>
 				<div class="meta muted">{minutes} min read · {formatDate(pubDate)}</div>
-				<EngagementBar />
+				<EngagementBar mediumClaps={mediumClaps} />
 				<TableOfContents headings={headings} />
 				<div class="prose">
 					<slot />

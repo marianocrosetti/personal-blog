@@ -16,6 +16,8 @@ const blog = defineCollection({
 			heroImage: z.optional(image()),
 			// Image shown in the home list. Defaults to the first image of the post.
 			thumbnail: z.string().optional(),
+			// Claps the post had on Medium before the migration (frozen). Shown in the 👏 count.
+			mediumClaps: z.number().optional(),
 			tags: z.array(z.string()).optional(),
 		}),
 });

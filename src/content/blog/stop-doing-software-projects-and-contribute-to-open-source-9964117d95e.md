@@ -3,6 +3,7 @@ title: "⛔ Stop doing software projects. and contribute to Open Source"
 description: "I merged a Pull Request to github.com/stanfordnlp/stanza and received career advice + a job referral offer from Standford former from just doing this!"
 pubDate: "2022-09-13T20:04:52.000Z"
 thumbnail: "/thumbnails/stop-doing-software-projects-and-contribute-to-open-source-9964117d95e.png"
+mediumClaps: 11
 updatedDate: "2024-10-21T10:06:04.003Z"
 tags: ["stanza", "programming-tips", "pull-request", "career-advice", "open-source"]
 ---

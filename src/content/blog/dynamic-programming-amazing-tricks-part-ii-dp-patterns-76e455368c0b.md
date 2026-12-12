@@ -3,6 +3,7 @@ title: "Dynamic Programming amazing tricks! — Part II — DP patterns"
 description: "Common DP patterns so that you gain the intuition to solve Dynamic Programming Problems!"
 pubDate: "2022-10-27T18:53:05.000Z"
 thumbnail: "/thumbnails/dynamic-programming-amazing-tricks-part-ii-dp-patterns-76e455368c0b.png"
+mediumClaps: 36
 updatedDate: "2022-11-24T00:09:39.091Z"
 tags: ["competitive-programming", "interview-preparation", "dynamic-programming", "algorithms", "patterns"]
 ---

@@ -3,11 +3,16 @@
 // added up) and comment counts from giscus.
 // giscus (Comments.astro, data-emit-metadata="1") posts the discussion metadata
 // to this window; we read the counts from it. Clicking jumps to the comments.
-// Before giscus answers, or while the post has no discussion yet, it shows 0.
+// 👏 = claps the post had on Medium (frozen, from the frontmatter) + giscus reactions.
+// Before giscus answers, or while the post has no discussion yet, it shows the Medium claps.
+interface Props {
+	mediumClaps?: number;
+}
+const { mediumClaps = 0 } = Astro.props;
 ---
 
-<a href="#comments" class="engage" aria-label="Reactions and comments">
-	<span class="reactions">👏 <span data-reactions>0</span></span>
+<a href="#comments" class="engage" aria-label="Reactions and comments" data-medium-claps={mediumClaps}>
+	<span class="reactions" data-reactions-title title={`${mediumClaps} claps from Medium`}>👏 <span data-reactions>{mediumClaps}</span></span>
 	<span class="comments-count">💬 <span data-comments>0</span></span>
 </a>
 
@@ -21,7 +26,11 @@
 		document.querySelectorAll('[data-comments]').forEach((el) => (el.textContent = String(comments)));
 
 		const reactions = discussion.reactionCount ?? 0;
-		document.querySelectorAll('[data-reactions]').forEach((el) => (el.textContent = String(reactions)));
+		const medium = Number(document.querySelector<HTMLElement>('[data-medium-claps]')?.dataset.mediumClaps ?? 0);
+		document.querySelectorAll('[data-reactions]').forEach((el) => (el.textContent = String(medium + reactions)));
+		document.querySelectorAll('[data-reactions-title]').forEach((el) =>
+			el.setAttribute('title', `${medium} claps from Medium + ${reactions} reactions here`),
+		);
 	});
 </script>
 
