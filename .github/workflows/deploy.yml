@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild: refreshes the 👏/💬 counts of the home list (read from giscus at build time).
+  schedule:
+    - cron: '0 9 * * *'
 
 permissions:
   contents: read

@@ -3,10 +3,16 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getEngagement } from '../lib/engagement';
 import { formatDate, readingTime, thumbnail } from '../lib/posts';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+// 👏 = Medium claps + giscus reactions; 💬 = giscus comments + replies (as of this build).
+const engagement = Object.fromEntries(
+	await Promise.all(posts.map(async (p) => [p.id, await getEngagement(p.id)] as const)),
 );
 ---
 
@@ -30,6 +36,8 @@ const posts = (await getCollection('blog')).sort(
 				{
 					posts.map((post) => {
 						const thumb = thumbnail(post);
+						const claps = (post.data.mediumClaps ?? 0) + engagement[post.id].reactions;
+						const comments = engagement[post.id].comments;
 						return (
 							<article class="card">
 								<a href={`/blog/${post.id}/`} class="card-link">
@@ -41,7 +49,11 @@ const posts = (await getCollection('blog')).sort(
 										</div>
 										<h2>{post.data.title}</h2>
 										<p class="excerpt">{post.data.description}</p>
-										<p class="muted small">{readingTime(post)} min read</p>
+										<p class="muted small stats">
+											<span>{readingTime(post)} min read</span>
+											{claps > 0 && <span>👏 {claps}</span>}
+											{comments > 0 && <span>💬 {comments}</span>}
+										</p>
 									</div>
 									{thumb && <img class="thumb" src={thumb} alt="" loading="lazy" />}
 								</a>
@@ -138,6 +150,10 @@ const posts = (await getCollection('blog')).sort(
 	.small {
 		font-size: 13px;
 		margin: 0;
+	}
+	.stats {
+		display: flex;
+		gap: 16px;
 	}
 	.thumb {
 		width: 160px;
